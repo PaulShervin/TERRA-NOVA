@@ -1,0 +1,834 @@
+{
+  "spawn": [
+    -28.5,
+    -1.5,
+    0.05
+  ],
+  "yaw": 0,
+  "bounds": {
+    "xMin": -36,
+    "xMax": 36,
+    "yMin": -24,
+    "yMax": 24
+  },
+  "ceilingZ": 10.6,
+  "zones": [
+    {
+      "id": "Z1",
+      "name": "Receiving Docks",
+      "bounds": [
+        -36,
+        -24,
+        -6,
+        -12
+      ],
+      "anchor": [
+        -21,
+        -21,
+        4.4
+      ]
+    },
+    {
+      "id": "Z2",
+      "name": "Shipping Docks",
+      "bounds": [
+        6,
+        -24,
+        36,
+        -12
+      ],
+      "anchor": [
+        21,
+        -21,
+        4.4
+      ]
+    },
+    {
+      "id": "Z3",
+      "name": "High-Bay Storage",
+      "bounds": [
+        -25,
+        -12,
+        -2,
+        14
+      ],
+      "anchor": [
+        -13.5,
+        2,
+        6.8
+      ]
+    },
+    {
+      "id": "Z4",
+      "name": "Sortation & Packing",
+      "bounds": [
+        8,
+        -10,
+        30,
+        10
+      ],
+      "anchor": [
+        19,
+        0,
+        3.3
+      ]
+    },
+    {
+      "id": "Z5",
+      "name": "Cold Storage",
+      "bounds": [
+        -36,
+        15,
+        -27,
+        24
+      ],
+      "anchor": [
+        -31.5,
+        19.5,
+        6
+      ]
+    },
+    {
+      "id": "Z6",
+      "name": "Offices & Mezzanine",
+      "bounds": [
+        10,
+        16,
+        28,
+        24
+      ],
+      "anchor": [
+        19,
+        20,
+        6.8
+      ]
+    },
+    {
+      "id": "Z7",
+      "name": "AMR Charging & Maintenance",
+      "bounds": [
+        -36,
+        -12,
+        -26,
+        12
+      ],
+      "anchor": [
+        -35.7,
+        -6,
+        1.5
+      ]
+    },
+    {
+      "id": "Z8",
+      "name": "Robotic Palletizing",
+      "bounds": [
+        29,
+        -10,
+        36,
+        10
+      ],
+      "anchor": [
+        32.4,
+        -7,
+        1.6
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      -28,
+      -18,
+      9.2
+    ],
+    [
+      -28,
+      -6,
+      9.2
+    ],
+    [
+      -28,
+      6,
+      9.2
+    ],
+    [
+      -28,
+      18,
+      9.2
+    ],
+    [
+      -14,
+      -18,
+      9.2
+    ],
+    [
+      -14,
+      -6,
+      9.2
+    ],
+    [
+      -14,
+      6,
+      9.2
+    ],
+    [
+      -14,
+      18,
+      9.2
+    ],
+    [
+      0,
+      -18,
+      9.2
+    ],
+    [
+      0,
+      -6,
+      9.2
+    ],
+    [
+      0,
+      6,
+      9.2
+    ],
+    [
+      0,
+      18,
+      9.2
+    ],
+    [
+      14,
+      -18,
+      9.2
+    ],
+    [
+      14,
+      -6,
+      9.2
+    ],
+    [
+      14,
+      6,
+      9.2
+    ],
+    [
+      14,
+      18,
+      9.2
+    ],
+    [
+      28,
+      -18,
+      9.2
+    ],
+    [
+      28,
+      -6,
+      9.2
+    ],
+    [
+      28,
+      6,
+      9.2
+    ],
+    [
+      28,
+      18,
+      9.2
+    ]
+  ],
+  "fleet": {
+    "amr": [
+      {
+        "id": "amr_loop",
+        "tint": "amrBlue",
+        "speed": 1.4,
+        "wps": [
+          {
+            "x": -27,
+            "y": -10.3
+          },
+          {
+            "x": -10,
+            "y": -10.3,
+            "tote": true,
+            "dwell": 1.5
+          },
+          {
+            "x": 6,
+            "y": -10.3
+          },
+          {
+            "x": 6,
+            "y": 1.6
+          },
+          {
+            "x": 6,
+            "y": 13.6,
+            "tote": false,
+            "dwell": 1.5
+          },
+          {
+            "x": -10,
+            "y": 13.6
+          },
+          {
+            "x": -27,
+            "y": 13.6
+          },
+          {
+            "x": -27,
+            "y": 1.6
+          }
+        ]
+      },
+      {
+        "id": "amr_aisle_a",
+        "tint": "amrBlue",
+        "speed": 1.2,
+        "wps": [
+          {
+            "x": -13.5,
+            "y": -10.3
+          },
+          {
+            "x": -13.5,
+            "y": -4
+          },
+          {
+            "x": -23.5,
+            "y": -4,
+            "tote": true,
+            "dwell": 2
+          },
+          {
+            "x": -13.5,
+            "y": -4
+          },
+          {
+            "x": -3.5,
+            "y": -4,
+            "tote": false,
+            "dwell": 2
+          },
+          {
+            "x": -13.5,
+            "y": -4
+          }
+        ]
+      },
+      {
+        "id": "amr_aisle_b",
+        "tint": "amrBlue",
+        "speed": 1.2,
+        "wps": [
+          {
+            "x": -13.5,
+            "y": 13.6
+          },
+          {
+            "x": -13.5,
+            "y": 8
+          },
+          {
+            "x": -3.5,
+            "y": 8,
+            "tote": true,
+            "dwell": 2
+          },
+          {
+            "x": -13.5,
+            "y": 8
+          },
+          {
+            "x": -23.5,
+            "y": 8,
+            "tote": false,
+            "dwell": 2
+          },
+          {
+            "x": -13.5,
+            "y": 8
+          }
+        ]
+      },
+      {
+        "id": "amr_ship_south",
+        "tint": "amrBlue",
+        "speed": 1.5,
+        "wps": [
+          {
+            "x": 9,
+            "y": -11.9
+          },
+          {
+            "x": 32,
+            "y": -11.9,
+            "tote": true,
+            "dwell": 2
+          },
+          {
+            "x": 9,
+            "y": -11.9,
+            "tote": false,
+            "dwell": 2
+          }
+        ]
+      },
+      {
+        "id": "amr_ship_north",
+        "tint": "amrBlue",
+        "speed": 1.5,
+        "wps": [
+          {
+            "x": 9,
+            "y": 12.6
+          },
+          {
+            "x": 32,
+            "y": 12.6,
+            "tote": true,
+            "dwell": 2
+          },
+          {
+            "x": 9,
+            "y": 12.6,
+            "tote": false,
+            "dwell": 2
+          }
+        ]
+      }
+    ],
+    "forklift": [
+      {
+        "id": "fork_recv",
+        "speed": 1.9,
+        "slots": [
+          {
+            "name": "A",
+            "x": -26.5,
+            "y": -19.5
+          },
+          {
+            "name": "B",
+            "x": -16,
+            "y": -19.5
+          },
+          {
+            "name": "C",
+            "x": -6.5,
+            "y": -19.5
+          }
+        ],
+        "wps": [
+          {
+            "x": -34.5,
+            "y": -20.7
+          },
+          {
+            "x": -31,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": true,
+            "hide": [],
+            "liftAfter": 0.45,
+            "dwell": 1
+          },
+          {
+            "x": -26.5,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": false,
+            "show": [
+              "A"
+            ],
+            "liftAfter": 0.2,
+            "dwell": 0.8
+          },
+          {
+            "x": -21,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": true,
+            "hide": [],
+            "liftAfter": 0.45,
+            "dwell": 1
+          },
+          {
+            "x": -16,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": false,
+            "show": [
+              "B"
+            ],
+            "liftAfter": 0.2,
+            "dwell": 0.8
+          },
+          {
+            "x": -26.5,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": true,
+            "hide": [
+              "A"
+            ],
+            "liftAfter": 0.45,
+            "dwell": 1
+          },
+          {
+            "x": -6.5,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": false,
+            "show": [
+              "C"
+            ],
+            "liftAfter": 0.2,
+            "dwell": 0.8
+          },
+          {
+            "x": -16,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": true,
+            "hide": [
+              "B"
+            ],
+            "liftAfter": 0.45,
+            "dwell": 1
+          },
+          {
+            "x": -21,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": false,
+            "show": [],
+            "liftAfter": 0.2,
+            "dwell": 0.8
+          },
+          {
+            "x": -6.5,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": true,
+            "hide": [
+              "C"
+            ],
+            "liftAfter": 0.45,
+            "dwell": 1
+          },
+          {
+            "x": -31,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": false,
+            "show": [],
+            "liftAfter": 0.2,
+            "dwell": 0.8
+          }
+        ]
+      },
+      {
+        "id": "fork_ship",
+        "speed": 1.9,
+        "slots": [
+          {
+            "name": "A",
+            "x": 26.5,
+            "y": -19.5
+          },
+          {
+            "name": "B",
+            "x": 16,
+            "y": -19.5
+          },
+          {
+            "name": "C",
+            "x": 6.5,
+            "y": -19.5
+          }
+        ],
+        "wps": [
+          {
+            "x": 34.5,
+            "y": -20.7
+          },
+          {
+            "x": 31,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": true,
+            "hide": [],
+            "liftAfter": 0.45,
+            "dwell": 1
+          },
+          {
+            "x": 26.5,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": false,
+            "show": [
+              "A"
+            ],
+            "liftAfter": 0.2,
+            "dwell": 0.8
+          },
+          {
+            "x": 21,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": true,
+            "hide": [],
+            "liftAfter": 0.45,
+            "dwell": 1
+          },
+          {
+            "x": 16,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": false,
+            "show": [
+              "B"
+            ],
+            "liftAfter": 0.2,
+            "dwell": 0.8
+          },
+          {
+            "x": 26.5,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": true,
+            "hide": [
+              "A"
+            ],
+            "liftAfter": 0.45,
+            "dwell": 1
+          },
+          {
+            "x": 6.5,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": false,
+            "show": [
+              "C"
+            ],
+            "liftAfter": 0.2,
+            "dwell": 0.8
+          },
+          {
+            "x": 16,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": true,
+            "hide": [
+              "B"
+            ],
+            "liftAfter": 0.45,
+            "dwell": 1
+          },
+          {
+            "x": 21,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": false,
+            "show": [],
+            "liftAfter": 0.2,
+            "dwell": 0.8
+          },
+          {
+            "x": 6.5,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": true,
+            "hide": [
+              "C"
+            ],
+            "liftAfter": 0.45,
+            "dwell": 1
+          },
+          {
+            "x": 31,
+            "y": -20.7,
+            "face": 1.5707963267948966,
+            "lift": 0.12,
+            "carry": false,
+            "show": [],
+            "liftAfter": 0.2,
+            "dwell": 0.8
+          }
+        ]
+      },
+      {
+        "id": "fork_rack",
+        "speed": 1.4,
+        "initCarry": true,
+        "slots": [],
+        "wps": [
+          {
+            "x": -14.5,
+            "y": 2
+          },
+          {
+            "x": -19.5,
+            "y": 2,
+            "face": 1.5707963267948966,
+            "lift": 3.8,
+            "carry": false,
+            "liftAfter": 0.3,
+            "dwell": 0.8
+          },
+          {
+            "x": -22.5,
+            "y": 2,
+            "face": -1.5707963267948966,
+            "lift": 1.9,
+            "carry": true,
+            "liftAfter": 0.3,
+            "dwell": 0.8
+          }
+        ]
+      }
+    ],
+    "walker": [
+      {
+        "id": "walker_recv",
+        "speed": 0.95,
+        "wps": [
+          {
+            "x": -34,
+            "y": -13.2,
+            "dwell": 1.5
+          },
+          {
+            "x": -8,
+            "y": -13.2,
+            "dwell": 1.5
+          }
+        ]
+      },
+      {
+        "id": "walker_ship",
+        "speed": 0.95,
+        "wps": [
+          {
+            "x": 9,
+            "y": -13.2,
+            "dwell": 1.5
+          },
+          {
+            "x": 34,
+            "y": -13.2,
+            "dwell": 1.5
+          }
+        ]
+      },
+      {
+        "id": "walker_west",
+        "speed": 0.95,
+        "wps": [
+          {
+            "x": -33.3,
+            "y": -1,
+            "dwell": 1.5
+          },
+          {
+            "x": -33.3,
+            "y": 10,
+            "dwell": 1.5
+          }
+        ]
+      },
+      {
+        "id": "walker_mezz",
+        "speed": 0.95,
+        "wps": [
+          {
+            "x": 9,
+            "y": 15.2,
+            "dwell": 1.5
+          },
+          {
+            "x": 31,
+            "y": 15.2,
+            "dwell": 1.5
+          }
+        ]
+      }
+    ],
+    "stationWorkers": [
+      [
+        15,
+        -1.15,
+        1.5707963267948966
+      ],
+      [
+        19.5,
+        -1.15,
+        1.5707963267948966
+      ],
+      [
+        24,
+        -1.15,
+        1.5707963267948966
+      ]
+    ],
+    "trucks": [
+      {
+        "x": -31,
+        "cab": "truckBlue",
+        "trailer": "truckWhite"
+      },
+      {
+        "x": -16,
+        "cab": "truckRed",
+        "trailer": "truckWhite"
+      },
+      {
+        "x": -11,
+        "cab": "truckBlue",
+        "trailer": "truckWhite",
+        "cycle": {
+          "offset": 0
+        }
+      },
+      {
+        "x": 16,
+        "cab": "truckRed",
+        "trailer": "truckWhite"
+      },
+      {
+        "x": 26,
+        "cab": "truckBlue",
+        "trailer": "truckWhite"
+      },
+      {
+        "x": 31,
+        "cab": "truckRed",
+        "trailer": "truckWhite",
+        "cycle": {
+          "offset": 45
+        }
+      }
+    ],
+    "truckDockY": -32.75
+  }
+}

@@ -24,8 +24,8 @@ import { createRobotController } from './RobotController.js';
 
 const RECEIVE_ONLY = new Set(['floor', 'pathway']);
 
-export function createEnvironment(container) {
-  const layout = buildLayout();
+export function createEnvironment(container, opts = {}) {
+  const layout = (opts.buildLayout ?? buildLayout)();
   const size = () => [container.clientWidth, container.clientHeight];
   const [w, h] = size();
 
@@ -52,26 +52,29 @@ export function createEnvironment(container) {
   envScene.dispose();
 
   const materials = createMaterials();
-  const factory = buildFactory(layout, materials);
-  const lighting = createLighting(layout.lights, materials, layout.meta.bounds);
+  opts.extendMaterials?.(materials);
+  const factory = buildFactory(layout, materials, opts.models);
+  const lighting = createLighting(layout.lights, materials, layout.meta.bounds, opts.lighting);
   const robot = createRobot(layout.robot.spawn, layout.robot.yaw);
   const debug = createDebugLayer(layout);
-  const cameraRig = createCameraControls(renderer.domElement, w / h);
+  const cameraRig = createCameraControls(renderer.domElement, w / h, opts.views);
   cameraRig.resize(w, h);
   const driver = createRobotController(robot, [], layout.robot);
   const lidarViz = createLidarViz();
   const mapper = createMapper({ layout, controller: driver, robot, onScan: ({ rays, pose, time }) => lidarViz.addScan(rays, pose, time) });
   const miniMap = createMiniMap(document.getElementById('minimap'), document.getElementById('map-status'));
   const scan = createScanOverlay(5.5);
-  const decals = createDecals();
+  const decals = createDecals(opts.decals);
   scene.add(decals.group);
+  const fleet = opts.createFleet?.({ layout, materials, robotPose: driver.pose }) ?? null;
+  if (fleet) { scene.add(fleet.group); mapper.world.items.push(...fleet.colliders); }
   scene.add(factory.root, lighting.group, robot.root, debug.root, scan.mesh, mapper.cloud.mainPoints, lidarViz.group);
   scan.mesh.visible = false; // replaced by the occlusion-aware LiDAR visualisation
 
   // Roof (ceiling plane + beams) lives on layer 1: only the robot RGB camera sees it unless "Roof" is toggled on.
   const b = layout.meta.bounds;
   const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(b.xMax - b.xMin, b.yMax - b.yMin).rotateX(Math.PI / 2), materials.ceiling);
-  ceiling.position.y = 6.6;
+  ceiling.position.y = layout.meta.ceilingY ?? 6.6;
   ceiling.name = 'ceiling';
   scene.add(ceiling);
   const beams = scene.getObjectByName('box|steel|pillar');
@@ -101,11 +104,12 @@ export function createEnvironment(container) {
   const insets = createInsets({
     renderer, scene, mainCamera: cameraRig.camera, robot, semantic,
     pointCloud: { points: mapper.cloud.insetPoints, dispose() {} }, hideDuring: [debug.root, scan.mesh, mapper.cloud.mainPoints, lidarViz.group],
+    semView: opts.semView, cloudRadius: opts.cloudRadius,
   });
 
   let raf = 0;
   let follow = false;
-  let lastPath = null, miniTimer = 1;
+  let lastPath = null, miniTimer = 1, lastSimTime = 0;
   const clock = new THREE.Clock();
   const stats = { fps: 0, calls: 0, triangles: 0 };
   let frames = 0, acc = 0;
@@ -117,6 +121,8 @@ export function createEnvironment(container) {
     cameraRig.update();
     const before = robot.root.position.clone();
     mapper.update(dt);
+    fleet?.update(mapper.simTime - lastSimTime, clock.elapsedTime);
+    lastSimTime = mapper.simTime;
     mapper.cloud.flush();
     lidarViz.frame(mapper.simTime);
     const path = mapper.explorer.getPath();
@@ -152,7 +158,7 @@ export function createEnvironment(container) {
     window.removeEventListener('resize', onResize);
     cameraRig.dispose();
     insets.dispose(); lidarViz.dispose(); mapper.dispose(); scan.dispose(); ceiling.geometry.dispose();
-    factory.dispose(); lighting.dispose(); robot.dispose(); debug.dispose(); semantic.dispose();
+    fleet?.dispose(); factory.dispose(); lighting.dispose(); robot.dispose(); debug.dispose(); semantic.dispose();
     ao.dispose(); bloom.dispose(); decals.dispose(); pmrem.dispose(); composer.dispose();
     disposeMaterials(materials);
     renderer.dispose();
@@ -164,7 +170,7 @@ export function createEnvironment(container) {
     setSemantic: semantic.set,
     setAO: (on) => { ao.enabled = on; },
     setRoof,
-    driver, mapper,
+    driver, mapper, fleet,
     setMapVisible: (on) => { mapper.cloud.mainPoints.visible = on; },
     setFollow: (on) => { follow = on; },
     setOverlay: (on) => { lidarViz.group.visible = on; },

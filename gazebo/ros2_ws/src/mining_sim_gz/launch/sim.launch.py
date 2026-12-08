@@ -3,6 +3,8 @@
   ros2 launch mining_sim_gz sim.launch.py world:=cave                 # cave (full roof)
   ros2 launch mining_sim_gz sim.launch.py world:=cave_cutaway         # same cave, roof left out of the visual (like the web cut-away view)
   ros2 launch mining_sim_gz sim.launch.py world:=industrial
+  ros2 launch mining_sim_gz sim.launch.py world:=warehouse            # static warehouse + parked fleet
+  ros2 launch mining_sim_gz sim.launch.py world:=warehouse_animated   # AMRs / forklifts / walkers move as actors
   ros2 launch mining_sim_gz sim.launch.py world:=cave headless:=true log_dir:=/tmp/run1     # no GUI (EGL rendering)
 
 args: pose_source:=ground_truth|slam (what the explorer plans with), explore:=true|false, rviz:=true|false, seed:=1, size_weight:=0.12
@@ -20,6 +22,8 @@ from launch_ros.actions import Node
 WORLDS = {
     # world file -> (truth mask, info json, obstacle band (m above local floor), inflation ladder, ground-truth mesh for segmentation scoring)
     "industrial": ("truth_industrial", "industrial_info.json", (0.1, 1.5), [0.5, 0.4, 0.3], None),
+    "warehouse": ("truth_warehouse", "warehouse_info.json", (0.1, 1.5), [0.5, 0.4, 0.3], None),
+    "warehouse_animated": ("truth_warehouse", "warehouse_info.json", (0.1, 1.5), [0.5, 0.4, 0.3], None),
     "cave": ("truth_cave", "cave_info.json", (0.15, 1.7), [0.5, 0.45, 0.4], "models/cave_shell/meshes/cave_shell.obj"),
     "cave_cutaway": ("truth_cave", "cave_info.json", (0.15, 1.7), [0.5, 0.45, 0.4], "models/cave_shell/meshes/cave_shell.obj"),
 }
@@ -74,7 +78,7 @@ def launch_setup(context):
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument("world", default_value="cave", description="industrial | cave | cave_cutaway"),
+        DeclareLaunchArgument("world", default_value="cave", description="industrial | warehouse | warehouse_animated | cave | cave_cutaway"),
         DeclareLaunchArgument("headless", default_value="false"),
         DeclareLaunchArgument("pose_source", default_value="ground_truth", description="ground_truth | slam (pose the explorer plans with)"),
         DeclareLaunchArgument("explore", default_value="true"),

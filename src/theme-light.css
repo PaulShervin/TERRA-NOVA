@@ -1,0 +1,117 @@
+/* Light "industrial SaaS" skin (white cards, navy text, cobalt actions, soft signal colours), modelled on the AisleZero dashboard.
+   Pure restyle: same element ids/classes as ui.css, cave.css, safety.css, judge.css; loaded LAST from entry.js. The 3D viewports keep
+   their dark scene rendering and are framed by the light cards. Every rule is prefixed with `body` so it wins over the dark defaults. */
+html:root {
+  --bg: #eef1f6;
+  --panel: rgba(255, 255, 255, 0.94);
+  --panel-border: #dde3ee;
+  --text: #1b2a55;
+  --muted: #66738f;
+  --accent: #3b55d9;
+  --accent-soft: #e8ecfd;
+  --line: #e3e8f1;
+  --ok: #137a43; --ok-soft: #dcf5e7;
+  --warn: #9a5b00; --warn-soft: #fff0d1;
+  --fail: #b3261e; --fail-soft: #fde4e1;
+  --shadow: 0 1px 2px rgba(27, 42, 85, .06), 0 6px 18px rgba(27, 42, 85, .10);
+}
+
+body { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+body .panel { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 12px; box-shadow: var(--shadow); color: var(--text); backdrop-filter: blur(6px); }
+
+/* title card */
+body #title, body #cave-title { background: var(--panel); border: 1px solid var(--panel-border); border-left: 4px solid var(--accent); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 10px 18px 10px 14px; }
+body #title h1, body #cave-title h1 { color: var(--text); font-size: 21px; letter-spacing: -.01em; }
+body #title p, body #cave-title p { color: var(--muted); font-size: 13.5px; }
+body #cave-title { border-left-color: #c08a3e; }
+body #cave-title em { color: #9a5b00; font-weight: 600; }
+
+/* callouts over the 3D view */
+body .callout { background: #fff; color: var(--text); border: 1px solid #b9c5f2; border-radius: 999px; padding: 4px 14px; font-size: 13.5px; box-shadow: var(--shadow); }
+body .callout small { color: var(--muted); font-size: 11.5px; font-weight: 500; }
+body #leaders line { stroke: #ffffff; opacity: .85; }
+body #leaders circle { fill: var(--accent); stroke: #fff; stroke-width: 1.5; }
+
+/* details */
+body #details h2 { color: var(--text); font-size: 16px; border-bottom: 1px solid var(--line); }
+body #details li { font-size: 13.5px; color: var(--text); }
+body #details li .ico { color: var(--accent); }
+
+/* inset column */
+body .inset { background: transparent; border: 1px solid var(--panel-border); border-radius: 12px; box-shadow: var(--shadow); backdrop-filter: none; } /* transparent: the live 3D insets are drawn on the main canvas behind it */
+body .inset h3 { background: #fff; color: var(--text); font-size: 13px; letter-spacing: .01em; }
+body .inset .ico { color: var(--accent); }
+body .viewport { border-top: 1px solid var(--line); }
+body #legend li, body #map-status, body #cave-map-status { color: #fff; }
+
+/* axis labels sit on the dark 3D scene, keep them bright */
+body .gl { font-size: 13px; }
+
+/* buttons + controls */
+body #controls-toggle, body #algo-btn, body #cave-controls-toggle, body #tour-btn { background: #fff; color: var(--text); border: 1px solid var(--panel-border);
+  border-radius: 8px; font-weight: 600; font-size: 13px; transition: background .15s, border-color .15s; }
+body #controls-toggle:hover, body #algo-btn:hover, body #cave-controls-toggle:hover, body #tour-btn:hover { background: var(--accent-soft); border-color: #b9c5f2; }
+body #controls b, body #cave-controls b { color: var(--muted); }
+body #controls, body #cave-controls { color: var(--text); }
+body #controls button, body #cave-controls button, body .tbtn button, body #kpi-panel button {
+  background: #fff; color: var(--text); border: 1px solid #cfd7e6; border-radius: 7px; font-weight: 600; transition: background .15s, border-color .15s; }
+body #controls button:hover, body #cave-controls button:hover, body .tbtn button:hover, body #kpi-panel button:hover { background: var(--accent-soft); border-color: #aebbf0; }
+body .tbtn button:first-child { background: var(--accent); color: #fff; border-color: var(--accent); }
+body .tbtn button:first-child:hover { background: #2f45bd; }
+body #controls input[type=checkbox], body #cave-controls input[type=checkbox], body #controls input[type=range], body #cave-controls input[type=range] { accent-color: var(--accent); }
+body #controls select, body #cave-controls select { background: #fff; color: var(--text); border: 1px solid #cfd7e6; border-radius: 6px; }
+body #readout, body #cave-readout, body #cave-slam-stats, body #cave-seg-result { color: var(--muted); }
+
+/* environment switch */
+body #env-switch { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 12px; box-shadow: var(--shadow); color: var(--text); font-weight: 600; }
+body #env-switch select { background: #fff; color: var(--text); border: 1px solid #cfd7e6; border-radius: 8px; }
+
+/* safety / avoidance panel */
+body #avoid-panel h3, body #cave-map h3, body #cave-slam-card h3, body #kpi-panel h3 { color: var(--text); }
+body #avoid-panel .row { border-top: 1px solid var(--line); }
+body #avoid-panel .row b { color: var(--accent); }
+body #avoid-panel small, body #kpi-panel h3 small { color: var(--muted); }
+body #avoid-panel .pill, body #kpi-panel .pill { color: var(--ok); background: var(--ok-soft); border: 1px solid #b6e6cb; }
+body #avoid-panel .pill.slow, body #kpi-panel .pill.slow { color: var(--warn); background: var(--warn-soft); border-color: #f1d79a; }
+body #avoid-panel .pill.stop, body #kpi-panel .pill.stop { color: var(--fail); background: var(--fail-soft); border-color: #f3b9b3; }
+body #avoid-panel .pill.clear, body #kpi-panel .pill.clear { color: var(--ok); background: var(--ok-soft); }
+body .cave-map-view { border: 1px solid var(--line); }
+body .cave-note { color: var(--warn); }
+body .dyn-label { background: rgba(255, 255, 255, .96); color: var(--text); border: 1.5px solid #f0a020; box-shadow: var(--shadow); }
+body .dyn-label.static { border-color: #3aa6d8; }
+body .dyn-label.threat { background: var(--fail-soft); border-color: #e0463c; color: var(--fail); }
+
+/* KPI dashboard + tour */
+body #kpi-panel .ksec { color: var(--muted); }
+body #kpi-panel .ksec b { color: var(--text); }
+body #kpi-panel .kgrid div, body .sbig div, body .guide-text .live div { background: #f5f7fc; border: 1px solid var(--line); color: var(--muted); border-radius: 9px; }
+body #kpi-panel .kgrid span, body .sbig span, body .guide-text .live span { color: var(--text); }
+body #kpi-panel .kbar, body .tbar { background: #e6ebf5; }
+body #kpi-panel .kbar b, body .tbar i { background: var(--accent); }
+body #kpi-panel .kbar.cov b { background: #2bb673; }
+body #kpi-panel .kmini { color: var(--muted); }
+body #kpi-panel .kmini b { color: var(--text); }
+body #tour-card .tk { color: var(--accent); }
+body #tour-card p { color: #3a4a72; }
+body #tour-card .tl { color: var(--muted); border-top: 1px solid var(--line); }
+body #tour-card .tl b { color: var(--text); }
+body #tour-summary small, body #tour-summary h2 small { color: var(--muted); }
+
+/* algorithm guide modal */
+body #guide { background: rgba(27, 42, 85, .35); backdrop-filter: blur(3px); }
+body .guide-card { background: #fff; color: var(--text); border: 1px solid var(--panel-border); border-radius: 16px; box-shadow: 0 20px 60px rgba(27, 42, 85, .25); }
+body .guide-close { color: var(--muted); }
+body .guide-body nav button { background: #f5f7fc; color: var(--text); border: 1px solid var(--line); border-radius: 9px; font-weight: 600; }
+body .guide-body nav button.on, body .guide-body nav button:hover { background: var(--accent-soft); border-color: #aebbf0; color: #2336a8; }
+body .guide-text h3 { color: var(--accent); }
+body .guide-text pre { background: #f5f7fc; border: 1px solid var(--line); color: #24325f; }
+body .guide-text code { background: #eef1fb; color: #24325f; }
+body .guide-text .note { background: var(--ok-soft); border-left: 3px solid #2bb673; color: #124d31; }
+body .guide-text table.map th, body .guide-text table.map td { border: 1px solid var(--line); }
+body .guide-text table.map th { background: #f5f7fc; }
+body .guide-canvas { background: #0b1120; border: 1px solid var(--line); }
+
+/* loading */
+body #cave-loading { background: rgba(238, 241, 246, .96); color: var(--text); }
+body .spinner { border-color: #cfd7e6; border-top-color: var(--accent); }

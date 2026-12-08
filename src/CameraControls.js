@@ -9,7 +9,8 @@ const VIEWS = {
   robot: { pos: [-22, -8.5, 3.0], target: [-14, -6, 0.6], fov: 60 },
 };
 
-export function createCameraControls(domElement, aspect) {
+export function createCameraControls(domElement, aspect, viewOverrides = {}) {
+  const views = { ...VIEWS, ...viewOverrides };
   const camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 400);
   camera.up.set(0, 1, 0);
   const controls = new OrbitControls(camera, domElement);
@@ -21,7 +22,7 @@ export function createCameraControls(domElement, aspect) {
   controls.maxPolarAngle = Math.PI * 0.499 + 0.05;
 
   const goTo = (name) => {
-    const v = VIEWS[name] ?? VIEWS.isometric;
+    const v = views[name] ?? views.isometric;
     camera.fov = v.fov;
     camera.updateProjectionMatrix();
     camera.position.copy(rosToThree(v.pos));
@@ -35,10 +36,12 @@ export function createCameraControls(domElement, aspect) {
     reset: () => goTo('isometric'),
     setView: goTo,
     resize: (w, h) => {
-      camera.aspect = w / h;
-      // Shift the scene left so the hall stays clear of the right-hand inset column on wide screens.
-      const shift = w > 1100 ? 120 : 0;
-      camera.setViewOffset(w, h, shift, 0, w, h);
+      // The sensor views sit in a strip above the 3D view (#inset-bg). Render the scene at normal scale into the area below it: the camera
+      // gets the aspect of the free height and a taller sub-window, so the extra field falls under the strip (which the canvas repaints).
+      const strip = document.getElementById('inset-bg')?.offsetHeight ?? 0;
+      const free = strip > 0 && h - strip > 300 ? h - strip : h;
+      camera.aspect = w / free;
+      if (free < h) camera.setViewOffset(w, free, 0, -strip, w, h); else camera.clearViewOffset();
       camera.updateProjectionMatrix();
     },
     update: () => controls.update(),

@@ -8,7 +8,8 @@ import { fence, rack, platform, stairs, workbench } from './structures.js';
 
 const COMPOSITES = { crusher, generator, mill, conveyor, pump, fence, rack, platform, stairs, workbench };
 
-export function buildIndustrialObjects(entries, materials) {
+export function buildIndustrialObjects(entries, materials, extra = {}) {
+  const composites = { ...COMPOSITES, ...(extra.composites ?? {}) };
   const root = new THREE.Group();
   root.name = 'industrial_objects';
   const geometries = new Map();
@@ -20,8 +21,8 @@ export function buildIndustrialObjects(entries, materials) {
   };
 
   for (const e of entries) {
-    if (COMPOSITES[e.model]) {
-      const g = COMPOSITES[e.model](e, materials);
+    if (composites[e.model]) {
+      const g = composites[e.model](e, materials);
       g.position.copy(rosToThree(e.position));
       g.rotation.y = e.yaw;
       g.traverse((o) => { if (o.isMesh) o.userData.category = e.category; });

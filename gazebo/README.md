@@ -38,6 +38,21 @@ Launch arguments: `pose_source:=ground_truth|slam` (the pose the explorer plans 
 RViz: blue = ground truth, red = odometry only, green = SLAM estimate, gold lines = accepted loop closures, plus the occupancy map,
 the LiDAR cloud and the segmentation cloud (floor tan, ceiling violet, wall blue, object orange).
 
+## Warehouse
+
+`node scripts/export-gazebo-warehouse.mjs` (from `industrial-sim-3d/`) exports the `?env=warehouse` scene from `src/warehouse/` + `buildColliders()`:
+
+* `worlds/warehouse.sdf` - the 197 static collider boxes, 20 lamps, floor, ceiling, and the fleet (5 AMRs, 3 forklifts, 4 walkers, 3 station workers, 6 dock trucks) as static visual models at their start poses;
+* `worlds/warehouse_animated.sdf` - same, but AMRs, forklifts and walkers are looping `<actor>`s following the web routes (route speeds and dwell times; visual only - actors have no collision, no pallet hand-offs, trucks stay parked);
+* `config/warehouse_info.json` (spawn, bounds, zones, lamps, fleet routes) and `config/truth_warehouse.bin/.json` (free-space mask, 0.2 m grid, same rule as `truth_industrial`; moving fleet excluded).
+
+```
+ros2 launch mining_sim_gz sim.launch.py world:=warehouse
+ros2 launch mining_sim_gz sim.launch.py world:=warehouse_animated headless:=true rviz:=false
+```
+
+Not yet run in Gazebo: the SDF is checked for well-formed XML and element counts only (run `gz sdf -k` on both worlds first). Truck and fleet body sizes are simplified approximations.
+
 ## Docker (no local ROS needed)
 
 ```

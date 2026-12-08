@@ -1,0 +1,19 @@
+#pov-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; display: none; }
+#pov-panel { position: absolute; left: 14px; top: calc(var(--strip) + 14px); width: 292px; z-index: 6; display: none; padding: 12px 14px; border-radius: 12px; font-size: 12.5px; line-height: 1.45;
+  background: rgba(8, 16, 32, .84); color: #e8eef6; border: 1px solid rgba(120, 170, 255, .45); backdrop-filter: blur(4px); pointer-events: none; }
+#pov-panel h4 { margin: 0 0 6px; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+#pov-panel h4 em { font-style: normal; font-size: 11px; padding: 1px 8px; border-radius: 999px; background: #e0382e; animation: povblink 1.4s infinite; }
+#pov-panel .sec { margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(120, 170, 255, .25); }
+#pov-panel .sec b { color: #9fc2ff; font-weight: 600; display: block; margin-bottom: 2px; }
+#pov-panel .bar { display: flex; align-items: center; gap: 6px; margin: 1px 0; }
+#pov-panel .bar i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+#pov-panel .bar span.n { width: 78px; } #pov-panel .bar span.t { flex: 1; height: 5px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; }
+#pov-panel .bar span.t u { display: block; height: 100%; }
+#pov-panel .lvl { padding: 1px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; color: #08121f; }
+#pov-panel .lvl.clear { background: #3ddc84; } #pov-panel .lvl.slow { background: #ffb020; } #pov-panel .lvl.stop { background: #ff4d4d; color: #fff; }
+#pov-legend { position: absolute; left: 14px; bottom: 14px; z-index: 6; display: none; padding: 6px 12px; border-radius: 10px; font-size: 11.5px; background: rgba(8,16,32,.8);
+  color: #dbe6f6; border: 1px solid rgba(120,170,255,.35); pointer-events: none; }
+#pov-legend i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 10px; vertical-align: -1px; } #pov-legend i:first-child { margin-left: 0; }
+.dbtn.pov-on, #pov-btn.pov-on { background: #e0382e !important; color: #fff !important; border-color: #e0382e !important; }
+@keyframes povblink { 50% { opacity: .55; } }
+body.pov-active #callouts, body.pov-active #leaders { display: none !important; }

@@ -7,9 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "evaluate:warehouse": "node scripts/evaluate-warehouse.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
     "validate": "node scripts/validate-layout.mjs",
     "export-layout": "node scripts/export-layout.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "validate:warehouse": "node scripts/validate-warehouse.mjs",
+    "sim:warehouse": "node scripts/sim-warehouse.mjs 1800",
+    "smoke:warehouse": "node scripts/smoke-warehouse.mjs",
     "test:cave": "node scripts/test-cave-geometry.mjs",
     "sim:cave": "node scripts/sim-cave.mjs 1800",
     "sim:industrial": "node scripts/sim-explore.mjs 1500",
@@ -17,7 +22,8 @@
     "sim:slam": "node scripts/sim-slam.mjs 900",
     "evaluate": "node scripts/evaluate.mjs",
     "smoke:slam": "node scripts/smoke-slam.mjs",
-    "export-gazebo": "node scripts/export-gazebo.mjs"
+    "export-gazebo": "node scripts/export-gazebo.mjs",
+    "export-gazebo-warehouse": "node scripts/export-gazebo-warehouse.mjs"
   },
   "dependencies": {
     "three": "^0.170.0"

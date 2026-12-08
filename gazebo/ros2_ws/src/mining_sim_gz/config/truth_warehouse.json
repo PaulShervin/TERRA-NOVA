@@ -1,0 +1,14 @@
+{
+  "file": "truth_warehouse.bin",
+  "layout": "row-major [j*W+i], uint8, 1 = reachable free space",
+  "res": 0.2,
+  "W": 360,
+  "H": 240,
+  "count": 77263,
+  "bounds": {
+    "xMin": -36,
+    "xMax": 36,
+    "yMin": -24,
+    "yMax": 24
+  }
+}

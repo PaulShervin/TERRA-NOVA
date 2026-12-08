@@ -4,6 +4,7 @@ import { scan } from '../sensing/Lidar.js';
 import { createOccupancyGrid, buildTruthFree } from './OccupancyGrid.js';
 import { createExplorer } from './Explorer.js';
 import { createMapCloud } from './MapCloud.js';
+import { createSafety } from '../safety/Safety.js';
 
 import { ROBOT_SCALE } from '../Robot.js';
 
@@ -12,7 +13,8 @@ const SCAN_PERIOD = 0.2; // s of sim time (5 Hz sweeps)
 
 export function createMapper({ layout, controller, robot, onScan }) {
   const world = buildColliders(layout);
-  const cloud = createMapCloud();
+  const cloud = createMapCloud(layout.meta.mapClipY);
+  const safety = createSafety();
   let grid, truth, explorer;
   let mode = 'explore';
   let lastScan = null;
@@ -22,7 +24,7 @@ export function createMapper({ layout, controller, robot, onScan }) {
   function build() {
     grid = createOccupancyGrid(layout.meta.bounds, 0.2);
     truth = buildTruthFree(grid, world);
-    explorer = createExplorer({ grid, controller, truth, home });
+    explorer = createExplorer({ grid, controller, truth, home, inflations: layout.meta.inflations });
     cloud.clear();
     sinceScan = SCAN_PERIOD; scans = 0;
   }
@@ -35,19 +37,22 @@ export function createMapper({ layout, controller, robot, onScan }) {
     simTime += dt;
     if (sinceScan >= SCAN_PERIOD) {
       const p = controller.pose;
-      const { hits, rays } = scan(world, { x: p.x, y: p.y, z: SENSOR_HEIGHT, yaw: p.yaw });
+      const raw = scan(world, { x: p.x, y: p.y, z: SENSOR_HEIGHT, yaw: p.yaw });
+      safety.observe(simTime, raw.hits, p, safety.dynLookup(world)); // track movers, predict 3 s, set speed limit
+      const { hits, rays } = safety.filterScan(raw.rays, raw.hits); // movers stay out of the static map
       grid.integrate({ x: p.x, y: p.y, z: SENSOR_HEIGHT }, rays);
       cloud.add(hits);
       lastScan = { rays, pose: { x: p.x, y: p.y, z: SENSOR_HEIGHT, yaw: p.yaw }, time: simTime, hits: hits.length };
       onScan?.({ rays, pose: { x: p.x, y: p.y, z: SENSOR_HEIGHT, yaw: p.yaw }, time: simTime });
       sinceScan = 0; scans++;
     }
-    if (mode === 'explore') explorer.update(dt);
+    controller.setScale?.(safety.state.scale);
+    if (mode === 'explore' && !safety.state.holdExplorer) explorer.update(dt); // wait in place while a mover threatens
     controller.update(dt);
   }
 
   return {
-    update, cloud,
+    update, cloud, world, safety,
     get simTime() { return simTime; },
     get lastScan() { return lastScan; },
     get grid() { return grid; },
@@ -68,6 +73,7 @@ export function createMapper({ layout, controller, robot, onScan }) {
       Object.assign(controller.pose, { x: layout.robot.spawn[0], y: layout.robot.spawn[1], yaw: layout.robot.yaw });
       controller.teleport(layout.robot.spawn[0], layout.robot.spawn[1], layout.robot.yaw);
       build();
+      safety.reset();
       controller.setRoute([]);
     },
     dispose: () => cloud.dispose(),

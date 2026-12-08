@@ -16,6 +16,7 @@ export function createRobotController(robot, initialRoute, spawn) {
   let loop = true;
   let target = route.length > 1 ? 1 : 0;
   let speed = 1.2;
+  let scale = 1; // 0..1 speed limit imposed by the safety layer
   let enabled = true;
   let done = route.length < 2;
   let lidarAngle = 0;
@@ -27,7 +28,7 @@ export function createRobotController(robot, initialRoute, spawn) {
     lidarAngle += step * 10 * Math.PI; // 5 Hz head spin
     robot.lidarHead.rotation.y = lidarAngle;
     pose.v = pose.w = 0;
-    if (!enabled || done || route.length === 0) return;
+    if (!enabled || done || route.length === 0) return; // a stopped robot may still turn in place
 
     const [tx, ty] = route[target];
     const dx = tx - x, dy = ty - y;
@@ -40,7 +41,7 @@ export function createRobotController(robot, initialRoute, spawn) {
     const err = wrapAngle(Math.atan2(dy, dx) - yaw);
     const w = Math.max(-MAX_ANGULAR, Math.min(MAX_ANGULAR, 2.8 * err));
     // Slow down while turning; rotate in place when badly misaligned.
-    const v = speed * Math.max(0, Math.cos(Math.min(Math.abs(err), Math.PI / 2))) ** 2;
+    const v = speed * scale * Math.max(0, Math.cos(Math.min(Math.abs(err), Math.PI / 2))) ** 2;
     yaw = wrapAngle(yaw + w * step);
     x += Math.cos(yaw) * v * step;
     y += Math.sin(yaw) * v * step;
@@ -69,6 +70,7 @@ export function createRobotController(robot, initialRoute, spawn) {
     pose,
     setEnabled: (on) => { enabled = on; },
     setSpeed: (v) => { speed = v; },
+    setScale: (s) => { scale = s; },
     /** Replace the route. Planner paths are one-shot (loop=false); the patrol route loops. */
     setRoute(points, { loop: lp = false } = {}) {
       route = points; loop = lp; done = points.length < 2 && !lp;

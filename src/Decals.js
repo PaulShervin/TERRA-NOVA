@@ -39,13 +39,13 @@ const PLACEMENTS = [
   ['skid', -20, 2, 5.5, Math.PI / 2], ['skid', 0, 12, 5.0, Math.PI / 2],
 ];
 
-export function createDecals() {
+export function createDecals(placements = PLACEMENTS) {
   const group = new THREE.Group();
   group.name = 'floor_decals';
   const textures = { oil: [blotchTexture('oil', 11), blotchTexture('oil', 29)], skid: [blotchTexture('skid', 5)] };
   const mats = [];
   const geo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
-  PLACEMENTS.forEach(([kind, x, y, size, yaw], i) => {
+  placements.forEach(([kind, x, y, size, yaw], i) => {
     const list = textures[kind];
     const mat = new THREE.MeshStandardMaterial({
       map: list[i % list.length], transparent: true, depthWrite: false, roughness: 0.45,

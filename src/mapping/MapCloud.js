@@ -5,7 +5,7 @@ import { heightColor, categoryColor } from '../core/colors.js';
 const VOXEL = 0.12;
 const CAPACITY = 900000;
 
-export function createMapCloud() {
+export function createMapCloud(clipY = 6.2) {
   const pos = new Float32Array(CAPACITY * 3);
   const colH = new Float32Array(CAPACITY * 3);
   const colS = new Float32Array(CAPACITY * 3);
@@ -52,7 +52,7 @@ export function createMapCloud() {
     // Hide ceiling returns (z ~ 6.6 m) in the viewers so the interior stays visible; they stay in the stored map.
     const mat = new THREE.PointsMaterial({
       size, sizeAttenuation: false, vertexColors: true, depthTest, transparent: opacity < 1, opacity, toneMapped: false,
-      clippingPlanes: [new THREE.Plane(new THREE.Vector3(0, -1, 0), 6.2)],
+      clippingPlanes: [new THREE.Plane(new THREE.Vector3(0, -1, 0), clipY)],
     });
     const p = new THREE.Points(geo, mat);
     p.frustumCulled = false;

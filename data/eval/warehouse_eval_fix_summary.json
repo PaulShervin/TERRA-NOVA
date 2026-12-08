@@ -1,0 +1,400 @@
+{
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "maxSimSeconds": 600,
+  "slam": false,
+  "configs": {
+    "full": {
+      "safety": true,
+      "filter": true,
+      "fleet": true
+    },
+    "nosafety": {
+      "safety": false,
+      "filter": true,
+      "fleet": true
+    },
+    "nofilter": {
+      "safety": true,
+      "filter": false,
+      "fleet": true
+    },
+    "nofleet": {
+      "safety": true,
+      "filter": true,
+      "fleet": false
+    }
+  },
+  "strategies": {
+    "nearest": 0,
+    "balanced": 0.12,
+    "large": 0.5
+  },
+  "fleetPhaseSeconds": 30,
+  "robotRadius": 0.55,
+  "summary": [
+    {
+      "group": "full",
+      "config": "full",
+      "strategy": "balanced",
+      "n": 3,
+      "metrics": {
+        "finished": {
+          "mean": 1,
+          "std": 0,
+          "min": 1,
+          "max": 1
+        },
+        "sim_time_s": {
+          "mean": 425.333,
+          "std": 69.357,
+          "min": 373,
+          "max": 504
+        },
+        "coverage_pct": {
+          "mean": 94.267,
+          "std": 0.115,
+          "min": 94.2,
+          "max": 94.4
+        },
+        "distance_m": {
+          "mean": 431.667,
+          "std": 66.26,
+          "min": 389,
+          "max": 508
+        },
+        "contact_episodes": {
+          "mean": 0.333,
+          "std": 0.577,
+          "min": 0,
+          "max": 1
+        },
+        "contact_s": {
+          "mean": 0.067,
+          "std": 0.115,
+          "min": 0,
+          "max": 0.2
+        },
+        "min_clearance_m": {
+          "mean": 0.04,
+          "std": 0.072,
+          "min": -0.02,
+          "max": 0.12
+        },
+        "slow_s": {
+          "mean": 33.933,
+          "std": 12.503,
+          "min": 21.6,
+          "max": 46.6
+        },
+        "stop_s": {
+          "mean": 7.533,
+          "std": 1.617,
+          "min": 6.6,
+          "max": 9.4
+        },
+        "ghost_cells": {
+          "mean": 2771,
+          "std": 46.033,
+          "min": 2741,
+          "max": 2824
+        },
+        "ghost_cells_adj": {
+          "mean": 44.667,
+          "std": 17.098,
+          "min": 25,
+          "max": 56
+        },
+        "seg_accuracy_pct": {
+          "mean": 64.967,
+          "std": 0.503,
+          "min": 64.5,
+          "max": 65.5
+        },
+        "seg_miou_pct": {
+          "mean": 50.7,
+          "std": 0.1,
+          "min": 50.6,
+          "max": 50.8
+        },
+        "ate_odom_m": null,
+        "ate_slam_m": null,
+        "rpe10s_odom_m": null,
+        "rpe10s_slam_m": null
+      }
+    },
+    {
+      "group": "nosafety",
+      "config": "nosafety",
+      "strategy": "balanced",
+      "n": 3,
+      "metrics": {
+        "finished": {
+          "mean": 1,
+          "std": 0,
+          "min": 1,
+          "max": 1
+        },
+        "sim_time_s": {
+          "mean": 408,
+          "std": 71.757,
+          "min": 343,
+          "max": 485
+        },
+        "coverage_pct": {
+          "mean": 94.333,
+          "std": 0.058,
+          "min": 94.3,
+          "max": 94.4
+        },
+        "distance_m": {
+          "mean": 443.333,
+          "std": 84.056,
+          "min": 368,
+          "max": 534
+        },
+        "contact_episodes": {
+          "mean": 5,
+          "std": 1.732,
+          "min": 3,
+          "max": 6
+        },
+        "contact_s": {
+          "mean": 7.8,
+          "std": 2.291,
+          "min": 5.3,
+          "max": 9.8
+        },
+        "min_clearance_m": {
+          "mean": -0.55,
+          "std": 0,
+          "min": -0.55,
+          "max": -0.55
+        },
+        "slow_s": {
+          "mean": 0,
+          "std": 0,
+          "min": 0,
+          "max": 0
+        },
+        "stop_s": {
+          "mean": 0,
+          "std": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ghost_cells": {
+          "mean": 2748.667,
+          "std": 62.011,
+          "min": 2678,
+          "max": 2794
+        },
+        "ghost_cells_adj": {
+          "mean": 15.333,
+          "std": 8.737,
+          "min": 8,
+          "max": 25
+        },
+        "seg_accuracy_pct": {
+          "mean": 65.167,
+          "std": 0.603,
+          "min": 64.6,
+          "max": 65.8
+        },
+        "seg_miou_pct": {
+          "mean": 51.467,
+          "std": 0.551,
+          "min": 51.1,
+          "max": 52.1
+        },
+        "ate_odom_m": null,
+        "ate_slam_m": null,
+        "rpe10s_odom_m": null,
+        "rpe10s_slam_m": null
+      }
+    },
+    {
+      "group": "full/nearest",
+      "config": "full",
+      "strategy": "nearest",
+      "n": 3,
+      "metrics": {
+        "finished": {
+          "mean": 1,
+          "std": 0,
+          "min": 1,
+          "max": 1
+        },
+        "sim_time_s": {
+          "mean": 438.667,
+          "std": 36.46,
+          "min": 406,
+          "max": 478
+        },
+        "coverage_pct": {
+          "mean": 94.433,
+          "std": 0.115,
+          "min": 94.3,
+          "max": 94.5
+        },
+        "distance_m": {
+          "mean": 414,
+          "std": 11.358,
+          "min": 406,
+          "max": 427
+        },
+        "contact_episodes": {
+          "mean": 0.333,
+          "std": 0.577,
+          "min": 0,
+          "max": 1
+        },
+        "contact_s": {
+          "mean": 0.117,
+          "std": 0.202,
+          "min": 0,
+          "max": 0.35
+        },
+        "min_clearance_m": {
+          "mean": 0.013,
+          "std": 0.046,
+          "min": -0.04,
+          "max": 0.04
+        },
+        "slow_s": {
+          "mean": 38.733,
+          "std": 8.472,
+          "min": 29.2,
+          "max": 45.4
+        },
+        "stop_s": {
+          "mean": 32.667,
+          "std": 44.618,
+          "min": 3.2,
+          "max": 84
+        },
+        "ghost_cells": {
+          "mean": 2755,
+          "std": 13.229,
+          "min": 2740,
+          "max": 2765
+        },
+        "ghost_cells_adj": {
+          "mean": 38.333,
+          "std": 11.93,
+          "min": 25,
+          "max": 48
+        },
+        "seg_accuracy_pct": {
+          "mean": 64.667,
+          "std": 0.404,
+          "min": 64.3,
+          "max": 65.1
+        },
+        "seg_miou_pct": {
+          "mean": 50.6,
+          "std": 1.044,
+          "min": 49.9,
+          "max": 51.8
+        },
+        "ate_odom_m": null,
+        "ate_slam_m": null,
+        "rpe10s_odom_m": null,
+        "rpe10s_slam_m": null
+      }
+    },
+    {
+      "group": "full/large",
+      "config": "full",
+      "strategy": "large",
+      "n": 3,
+      "metrics": {
+        "finished": {
+          "mean": 1,
+          "std": 0,
+          "min": 1,
+          "max": 1
+        },
+        "sim_time_s": {
+          "mean": 467.333,
+          "std": 51.695,
+          "min": 436,
+          "max": 527
+        },
+        "coverage_pct": {
+          "mean": 94.367,
+          "std": 0.058,
+          "min": 94.3,
+          "max": 94.4
+        },
+        "distance_m": {
+          "mean": 478.667,
+          "std": 53.715,
+          "min": 440,
+          "max": 540
+        },
+        "contact_episodes": {
+          "mean": 1.333,
+          "std": 2.309,
+          "min": 0,
+          "max": 4
+        },
+        "contact_s": {
+          "mean": 0.3,
+          "std": 0.52,
+          "min": 0,
+          "max": 0.9
+        },
+        "min_clearance_m": {
+          "mean": 0.04,
+          "std": 0.062,
+          "min": -0.03,
+          "max": 0.09
+        },
+        "slow_s": {
+          "mean": 44.8,
+          "std": 9.877,
+          "min": 38.8,
+          "max": 56.2
+        },
+        "stop_s": {
+          "mean": 8.6,
+          "std": 3.857,
+          "min": 4.2,
+          "max": 11.4
+        },
+        "ghost_cells": {
+          "mean": 2784.667,
+          "std": 40.278,
+          "min": 2758,
+          "max": 2831
+        },
+        "ghost_cells_adj": {
+          "mean": 35,
+          "std": 10.536,
+          "min": 24,
+          "max": 45
+        },
+        "seg_accuracy_pct": {
+          "mean": 65,
+          "std": 0.3,
+          "min": 64.7,
+          "max": 65.3
+        },
+        "seg_miou_pct": {
+          "mean": 51.133,
+          "std": 0.462,
+          "min": 50.6,
+          "max": 51.4
+        },
+        "ate_odom_m": null,
+        "ate_slam_m": null,
+        "rpe10s_odom_m": null,
+        "rpe10s_slam_m": null
+      }
+    }
+  ]
+}

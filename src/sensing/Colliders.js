@@ -80,7 +80,7 @@ export function buildColliders(layout) {
     }
   }
   const b = layout.meta.bounds;
-  return { items, bounds: b, ceilingZ: CEILING_Z };
+  return { items, bounds: b, ceilingZ: layout.meta.ceilingY ?? CEILING_Z };
 }
 
 /** Closest hit along the ray; returns { t, cat, id } or null. dir must be unit length. */

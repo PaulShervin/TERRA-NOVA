@@ -84,6 +84,7 @@ export function buildTruthFree(grid, world) {
       const [x, y] = grid.toWorld(i, j);
       let blocked = false;
       for (const it of world.items) {
+        if (it.dyn) continue; // moving vehicles / people are not part of the static ground truth
         if (it.z1 < OBSTACLE_Z_MIN || it.z0 > OBSTACLE_Z_MAX) continue;
         if (x < it.x0 || x > it.x1 || y < it.y0 || y > it.y1) continue;
         if (it.t === 'b') {

@@ -30,8 +30,8 @@ export function scan(world, pose, rng = Math.random, cfg = LIDAR) {
       const h = castRay(world, pose.x, pose.y, pose.z, dx, dy, dz, cfg.maxRange);
       const range = h ? h.t + gauss(rng) * cfg.noiseSigma : cfg.maxRange;
       const hit = !!h && range >= cfg.minRange;
-      rays.push({ dx, dy, dz, range, hit, cat: h?.cat ?? null });
-      if (hit) hits.push([pose.x + dx * range, pose.y + dy * range, pose.z + dz * range, h.cat]);
+      rays.push({ dx, dy, dz, range, hit, cat: h?.cat ?? null, id: h?.id ?? null });
+      if (hit) hits.push([pose.x + dx * range, pose.y + dy * range, pose.z + dz * range, h.cat, h.id]);
     }
   }
   return { hits, rays };

@@ -1,8 +1,9 @@
-# Industrial Mining Facility – Three.js Simulation Prototype
+# Terra Nova Sim - Label-Free Semantic 3D Mapping and Active Exploration (GPS-denied)
 
-Visual prototype of the world a mobile robot will later explore (ROS 2 + Gazebo) for
-*Label-Free Semantic 3D Mapping and Active Exploration in GPS-Denied Environments*.
-This stage is **environment design only** – no ROS 2, Gazebo physics, SLAM or navigation is included.
+Browser digital twin (Three.js) + ROS 2 / Gazebo export. Three worlds - **industrial facility**, **underground cave**, **robotic warehouse**
+(`?env=` switch) - each explored autonomously by a LiDAR robot (active frontier exploration, SLAM, label-free segmentation, dynamic-obstacle handling).
+**Start with [`docs/SUBMISSION.md`](docs/SUBMISSION.md)** (summary, results, demo script, judge Q&A, limitations).
+The sections below describe the original industrial facility; later sections cover the cave, the warehouse and the dynamic-obstacle layer.
 
 ## Run
 
@@ -151,3 +152,22 @@ Headless checks: `npm run test:cave` (generation time, mesh size, connectivity o
 
 `src/slam/` adds a shadow pose estimator (simulated odometry → LiDAR scan matching → loop closure → pose graph) and a label-free geometric segmenter; see `ALGORITHMS.md`
 for the method and the measured results. Run `npm run sim:slam` (one run with drift/error log), `npm run evaluate` (seeds × exploration strategies → CSV) and `npm run smoke:slam` (browser check, needs `npm run dev`).
+
+## Robotic warehouse (`?env=warehouse`)
+
+A 72 m x 48 m x 10.5 m distribution centre built on the same pipeline (layout JSON -> instanced models -> LiDAR colliders -> mapper), selectable in the *Environment* dropdown. The industrial facility and the cave are untouched.
+
+- **Static**: 10 dock doors + yard, 16 rack rows (4 levels, ~500 loaded pallets), staged pallet rows, cold room, AMR charging bays, stretch wrapper, overhead parcel sorter with chutes / roll cages / pack stations, mezzanine with glass offices.
+- **Live fleet** (`src/warehouse/fleet/`): 5 AMRs on painted lanes, 3 forklifts (dock hand-offs and rack put-away with a rising mast), 4 walking + 3 working people, 6 trucks (2 cycle in/out of the docks), parcels on the sorter, 2 palletizing robot arms (2-link IK pick-and-place building a 12-carton pallet).
+- Moving vehicles and people are registered as dynamic LiDAR colliders, so the mapping robot sees them; fleet agents yield to the robot and to each other.
+- Checks: `npm run validate:warehouse` (overlaps, lane clearance, robot reachability), `npm run sim:warehouse` (headless explore run), `npm run smoke:warehouse` (browser screenshots to `screenshots/warehouse/`).
+
+### Dynamic obstacles (people, forklifts, AMRs) - `src/safety/`
+
+Two separate layers, as on real AMRs:
+
+1. **Map layer** - anything moving faster than 0.3 m/s is kept *out* of the static occupancy map and point cloud (no ghost walls). If it stops for > 1 s it becomes a normal obstacle and the planner routes around it.
+2. **Safety layer** - every tracked mover is predicted 3 s ahead and compared with the robot's own predicted path. Time-to-collision < 3 s -> slow to 35 %; < 1.2 s or inside the 1.2 m stop zone -> stop (the robot can still turn in place) and re-plan when clear.
+
+Detections stand in for a 3D object detector (class + oriented box from the simulator ray-cast). The 3D view shows velocity arrows (x 3 s), predicted paths, the predicted collision point, 1.2 m / 3.5 m zones and per-object labels; toggles under *Controls -> Dynamic obstacles* switch the overlay, the safety layer and the map filter on and off.
+Headless comparison (`node scripts/sim-warehouse.mjs 700 7 fleet <safe|nosafety|nofilter>`).

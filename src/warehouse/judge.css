@@ -1,0 +1,49 @@
+/* Judge-facing warehouse features: demo tour (captions + summary) and the KPI dashboard.
+   Layout budget: controls panel left 22-294, KPI panel left 310-610, #avoid-panel left 360-790 bottom, right inset column right 18-348. */
+#tour-btn { position: fixed; top: 100px; left: 262px; color: var(--text); padding: 6px 12px; font-size: 14px; cursor: pointer; z-index: 6; }
+#tour-btn:hover { background: #1f3a66; }
+
+#tour-card { position: fixed; left: 340px; right: 380px; bottom: 214px; max-width: 640px; padding: 12px 16px 10px; z-index: 30; font-size: 14px; line-height: 1.45; }
+#tour-card[hidden], #tour-summary[hidden], #kpi-panel[hidden] { display: none; }
+#tour-card .tk { color: #7fb2ff; font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+#tour-card h3 { margin: 2px 0 4px; font-size: 18px; }
+#tour-card p { margin: 0 0 6px; color: #d6e0ee; }
+#tour-card .tl { min-height: 20px; color: #cfe0ff; font-size: 13px; border-top: 1px solid #263a5e; padding-top: 5px; }
+#tour-card .tl b { color: #fff; }
+.tbar { height: 4px; background: #1b2c4a; border-radius: 3px; margin: 8px 0; overflow: hidden; }
+.tbar i { display: block; height: 100%; background: var(--accent); }
+.tbtn { display: flex; gap: 8px; flex-wrap: wrap; }
+.tbtn button, #kpi-panel button { background: #172a4a; color: var(--text); border: 1px solid #3a6fc0; border-radius: 6px; padding: 5px 11px; cursor: pointer; font-size: 13px; }
+.tbtn button:hover, #kpi-panel button:hover { background: #1f3a66; }
+
+#tour-summary { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) translateX(-120px); width: min(660px, calc(100vw - 560px)); min-width: 460px; padding: 16px 20px; z-index: 35; font-size: 14px; line-height: 1.45; background: rgba(10, 18, 34, .94); }
+#tour-summary h2 { margin: 0 0 10px; font-size: 21px; }
+#tour-summary h2 small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 8px; }
+#tour-summary ul { margin: 10px 0; padding-left: 18px; }
+#tour-summary li { margin: 5px 0; }
+#tour-summary small { color: var(--muted); display: block; margin-bottom: 8px; }
+.sbig { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sbig div { background: #0c1830; border: 1px solid #24406f; border-radius: 8px; padding: 6px 8px; font-size: 12px; color: var(--muted); text-align: center; }
+.sbig span { display: block; font-size: 22px; font-weight: 700; color: #fff; }
+
+#kpi-panel { position: fixed; left: 310px; top: 140px; width: 300px; padding: 10px 14px 12px; font-size: 13px; line-height: 1.4; z-index: 5; max-height: calc(100vh - 360px); min-height: 200px; overflow: auto; }
+#kpi-panel h3 { margin: 0 0 4px; font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; }
+#kpi-panel h3 small { color: var(--muted); font-weight: 500; font-size: 12px; }
+#kpi-panel .ksec { margin: 8px 0 2px; color: #9fc2ff; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; display: flex; justify-content: space-between; align-items: center; }
+#kpi-panel .ksec b { color: #fff; text-transform: none; letter-spacing: 0; font-size: 13px; }
+#kpi-panel .kgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+#kpi-panel .kgrid div { background: #0c1830; border: 1px solid #24406f; border-radius: 7px; padding: 3px 4px; font-size: 10.5px; line-height: 1.2; color: var(--muted); text-align: center; }
+#kpi-panel .kgrid span { display: block; font-size: 18px; font-weight: 700; color: #fff; }
+#kpi-panel .kbar { display: block; height: 7px; background: #1b2c4a; border-radius: 4px; overflow: hidden; }
+#kpi-panel .kbar b { display: block; height: 100%; background: #2f7bff; }
+#kpi-panel .kbar.cov b { background: #3ddc84; }
+#kpi-panel .kmini { color: #b6c4d6; font-size: 12px; margin-top: 2px; }
+#kpi-panel .kmini b { color: #fff; }
+#kpi-panel .pill { padding: 1px 9px; border-radius: 999px; font-weight: 700; font-size: 11px; color: #08121f; }
+#kpi-panel .pill.clear { background: #3ddc84; } #kpi-panel .pill.slow { background: #ffb020; } #kpi-panel .pill.stop { background: #ff4d4d; color: #fff; }
+#kpi-panel button { margin-top: 8px; width: 100%; }
+
+@media (max-width: 1100px) {
+  #tour-card { right: 18px; }
+  #tour-summary { transform: translate(-50%, -50%); width: calc(100vw - 40px); min-width: 0; }
+}

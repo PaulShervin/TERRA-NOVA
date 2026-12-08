@@ -1,0 +1,12 @@
+#avoid-panel { position: fixed; left: 360px; bottom: 18px; width: 430px; padding: 12px 16px; font-size: 13px; line-height: 1.4; z-index: 5; }
+#avoid-panel h3 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+#avoid-panel .pill { padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; letter-spacing: .5px; color: #08121f; }
+#avoid-panel .pill.clear { background: #3ddc84; } #avoid-panel .pill.slow { background: #ffb020; } #avoid-panel .pill.stop { background: #ff4d4d; color: #fff; }
+#avoid-panel .row { display: flex; gap: 8px; padding: 3px 0; border-top: 1px solid #263a5e; }
+#avoid-panel .row b { min-width: 92px; color: #9fc2ff; font-weight: 600; }
+#avoid-panel small { display: block; color: #9fb0c4; margin-top: 4px; }
+#avoid-panel i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.dyn-label { position: fixed; transform: translate(-50%, -100%); padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; z-index: 4;
+  background: rgba(13, 34, 80, .92); border: 1.5px solid #ff9f1c; color: #fff; }
+.dyn-label.static { border-color: #4cc9f0; }
+.dyn-label.threat { border-color: #ff4d4d; background: rgba(110, 10, 10, .92); }

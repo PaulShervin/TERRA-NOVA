@@ -7,7 +7,7 @@ import { SENSOR_FRAMES } from './Robot.js';
 
 const q = (id) => document.getElementById(id);
 
-export function createInsets({ renderer, scene, mainCamera, robot, semantic, pointCloud, hideDuring }) {
+export function createInsets({ renderer, scene, mainCamera, robot, semantic, pointCloud, hideDuring, semView = { pos: [-6, -62, 42], target: [0, 0, 0] }, cloudRadius = 74 }) {
   const canvas = renderer.domElement;
 
   // RGB camera mounted on the robot (sees the ceiling via layer 1).
@@ -16,8 +16,8 @@ export function createInsets({ renderer, scene, mainCamera, robot, semantic, poi
 
   // Fixed isometric camera for the semantic inset.
   const semCam = new THREE.PerspectiveCamera(36, 1.6, 0.5, 300);
-  semCam.position.copy(rosToThree([-6, -62, 42]));
-  semCam.lookAt(rosToThree([0, 0, 0]));
+  semCam.position.copy(rosToThree(semView.pos));
+  semCam.lookAt(rosToThree(semView.target));
 
   // Orbiting camera for the point cloud inset.
   const cloudScene = new THREE.Scene();
@@ -45,6 +45,17 @@ export function createInsets({ renderer, scene, mainCamera, robot, semantic, poi
     renderer.setScissor(rg.x, rg.y, rg.w, rg.h);
     if (clearColor) renderer.clear(); else renderer.clearDepth();
   };
+
+  /** Solid background for the sensor-view column so the (wider) main render never shows through behind the four views. */
+  function paintColumn() {
+    const rg = region(q('inset-bg'));
+    if (!rg) return;
+    const prevColor = new THREE.Color(), prevAlpha = renderer.getClearAlpha();
+    renderer.getClearColor(prevColor);
+    renderer.setClearColor('#e9edf5', 1);
+    begin(rg);
+    renderer.setClearColor(prevColor, prevAlpha);
+  }
 
   function renderRgb() {
     const rg = region(q('inset-rgb'));
@@ -79,7 +90,7 @@ export function createInsets({ renderer, scene, mainCamera, robot, semantic, poi
     const rg = region(q('inset-lidar'));
     if (!rg) return;
     const a = -0.9 + Math.sin(time * 0.15) * 0.5;
-    cloudCam.position.copy(rosToThree([Math.sin(a) * 74, -Math.cos(a) * 74, 48]));
+    cloudCam.position.copy(rosToThree([Math.sin(a) * cloudRadius, -Math.cos(a) * cloudRadius, cloudRadius * 0.65]));
     cloudCam.lookAt(rosToThree([0, 0, 1]));
     cloudCam.aspect = rg.w / rg.h;
     cloudCam.updateProjectionMatrix();
@@ -114,6 +125,7 @@ export function createInsets({ renderer, scene, mainCamera, robot, semantic, poi
       renderer.setScissorTest(true);
       const restore = hideDuring.map((o) => [o, o.visible]);
       restore.forEach(([o]) => { o.visible = false; });
+      paintColumn();
       renderRgb(); renderSemantic();
       restore.forEach(([o, v]) => { o.visible = v; });
       renderCloud(time);

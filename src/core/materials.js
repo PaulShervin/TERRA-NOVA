@@ -8,6 +8,7 @@ export const CATEGORY_COLORS = {
   machinery: '#20c8ff', equipment: '#3a8dff', container: '#ff2a2a', rack: '#ff8a1f',
   storage: '#c9a063', fence: '#ff9ae8', barrier: '#ff5fd2', pipe: '#3be0a0',
   platform: '#7dff7a', obstacle: '#b0b0b0', robot: '#ffffff',
+  dock: '#ffb000', vehicle: '#00e5ff', conveyor: '#a06bff', office: '#5ad1a0', pallet: '#d9b36a', person: '#ff7a7a',
 };
 
 /** Yellow/black diagonal hazard stripes (pillar collars, barriers). */

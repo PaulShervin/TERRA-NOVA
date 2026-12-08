@@ -80,4 +80,6 @@ setInterval(() => {
 }, 500);
 
 window.addEventListener('keydown', (e) => { if (e.key === 'r' || e.key === 'R') env.cameraRig.reset(); });
+import { createRobotPov } from './robotpov/RobotPov.js';
+window.__pov = createRobotPov(env);
 window.__env = env; // handy for console inspection during development
