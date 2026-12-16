@@ -3,8 +3,10 @@
 import './envSwitch.css';
 import './theme-light.css'; // light dashboard skin; selectors are specificity-boosted so import order does not matter
 import './dashboard.css'; // dashboard layout (header, KPI row, simulation card, side column)
+import './theme-palette.css'; // tinted light palettes, loaded last so they override the base light tokens
 
 const params = new URLSearchParams(window.location.search);
+document.documentElement.dataset.theme = params.get('theme') || 'slate'; // see theme-palette.css
 const requested = params.get('env');
 const env = requested === 'cave' || requested === 'warehouse' ? requested : 'industrial';
 

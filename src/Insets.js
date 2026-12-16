@@ -52,7 +52,7 @@ export function createInsets({ renderer, scene, mainCamera, robot, semantic, poi
     if (!rg) return;
     const prevColor = new THREE.Color(), prevAlpha = renderer.getClearAlpha();
     renderer.getClearColor(prevColor);
-    renderer.setClearColor('#e9edf5', 1);
+    renderer.setClearColor(getComputedStyle(document.documentElement).getPropertyValue('--strip-bg').trim() || '#e9edf5', 1);
     begin(rg);
     renderer.setClearColor(prevColor, prevAlpha);
   }

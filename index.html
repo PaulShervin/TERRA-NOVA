@@ -7,47 +7,7 @@
   <title>Industrial Facility – 3D Simulation Environment</title>
 </head>
 <body>
-  <nav id="site-nav">
-    <div class="wrap">
-      <a class="brand" href="#top"><div class="logo">&#9678;</div><span>3D Mapping Lab</span></a>
-      <div class="links"><a href="#capabilities">Capabilities</a><a href="#demo">Live demo</a><a href="#results">Results</a><a href="#method">Method</a></div>
-      <a class="cta" href="#demo">Launch demo</a>
-    </div>
-  </nav>
-
-  <section id="top" class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Autonomous robotics &middot; GPS-denied environments</span>
-      <h1>Label-free semantic 3D mapping and active exploration</h1>
-      <p class="lead">A mobile robot explores unknown industrial, warehouse and underground spaces on its own, builds a 3D map from LiDAR alone, and understands what it sees without a single labelled training image, while staying clear of moving people and vehicles.</p>
-      <div class="hero-cta"><a class="btn primary" href="#demo">Launch live demo</a><a class="btn" href="#results">See measured results</a></div>
-      <div class="stats">
-        <div><b>94%</b><span>floor coverage, warehouse run</span></div>
-        <div><b>0</b><span>labels or training data needed</span></div>
-        <div><b>3</b><span>environments: factory, warehouse, cave</span></div>
-        <div><b>5.0 &rarr; 0.3</b><span>mover contacts per run with the safety layer</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="capabilities" class="section">
-    <div class="wrap">
-      <h2>What the system does</h2>
-      <p class="sub">Four capabilities work together in one closed loop, from sensing to decisions.</p>
-      <div class="cards">
-        <article><div class="ci">&#9678;</div><h3>Active exploration</h3><p>Frontier-based planning picks where to drive next, balancing distance against how much unknown space a frontier reveals, until the map is complete.</p></article>
-        <article><div class="ci">&#8982;</div><h3>LiDAR SLAM</h3><p>Scan matching with a pose graph and loop closure estimates position without GPS, and is scored against ground truth (ATE / RPE).</p></article>
-        <article><div class="ci">&#9638;</div><h3>Label-free segmentation</h3><p>Floor, wall, ceiling and object classes come purely from local 3D geometry. The simulator's labels are used only to score the result.</p></article>
-        <article><div class="ci">&#9939;</div><h3>Dynamic-obstacle safety</h3><p>Moving people, forklifts and AMRs are tracked, kept out of the static map, and predicted 3 s ahead so the robot slows or stops in time.</p></article>
-      </div>
-    </div>
-  </section>
-
   <section id="demo" class="section alt">
-    <div class="wrap">
-      <h2>Live simulation</h2>
-      <p class="sub">Everything below runs in your browser. Switch environment, change speed, toggle the safety layer and watch the map build.</p>
-    </div>
   <header id="dash-header">
     <div class="brand"><div class="logo">&#9678;</div><div><div class="b1">3D Mapping Lab</div><div class="b2">Label-free semantic mapping &amp; active exploration, GPS-denied</div></div></div>
     <span id="run-badge" class="badge ok"><i></i><b>Running</b></span>

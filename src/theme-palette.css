@@ -1,0 +1,99 @@
+/* Tinted light palettes. Pick one with ?theme=sage|sand|sky|lavender|mint|peach|olive|rose|slate|butter (default: slate). Colours only; loaded after theme-light.css.
+   Variables: --bg page, --surface cards, --surface2 inputs/chips, --accent actions, --text/--muted, --line borders. */
+html:root[data-theme="sage"] {
+  --bg: #cfdcd2; --surface: #e1ece4; --surface2: #c4d4c8; --panel: rgba(225, 236, 228, .96); --panel-border: #aec4b5; --line: #bdd0c2;
+  --text: #1c3a2d; --muted: #5d7a6b; --accent: #2f7d5b; --accent-hover: #256649; --accent-soft: #c2dccd; --accent-edge: #86b99e;
+  --shadow: 0 1px 2px rgba(28, 58, 45, .06), 0 6px 18px rgba(28, 58, 45, .09); --strip-bg: #b5c8ba;
+}
+html:root[data-theme="sand"] {
+  --bg: #e3d6bf; --surface: #efe4d0; --surface2: #d8c8ad; --panel: rgba(239, 228, 208, .96); --panel-border: #c9b794; --line: #d4c3a5;
+  --text: #3a2b1c; --muted: #7d6a55; --accent: #c0601c; --accent-hover: #a24f14; --accent-soft: #ecd0b2; --accent-edge: #d9a97a;
+  --shadow: 0 1px 2px rgba(58, 43, 28, .07), 0 6px 18px rgba(58, 43, 28, .10); --strip-bg: #cdbb9c;
+}
+html:root[data-theme="sky"] {
+  --bg: #c9dcee; --surface: #dbe9f6; --surface2: #bcd2e6; --panel: rgba(219, 233, 246, .96); --panel-border: #a3c0da; --line: #b3cce2;
+  --text: #12324d; --muted: #587792; --accent: #0b7fc4; --accent-hover: #086aa5; --accent-soft: #bcdaf0; --accent-edge: #7db3dc;
+  --shadow: 0 1px 2px rgba(18, 50, 77, .07), 0 6px 18px rgba(18, 50, 77, .10); --strip-bg: #b2cbe0;
+}
+html:root[data-theme="lavender"] {
+  --bg: #d9d2ee; --surface: #e7e2f6; --surface2: #cdc4e6; --panel: rgba(231, 226, 246, .96); --panel-border: #b8acdb; --line: #c5bbe3;
+  --text: #2a2150; --muted: #6f6797; --accent: #6b4fd6; --accent-hover: #583cbd; --accent-soft: #d3c9f3; --accent-edge: #a493e2;
+  --shadow: 0 1px 2px rgba(42, 33, 80, .07), 0 6px 18px rgba(42, 33, 80, .10); --strip-bg: #c3b9e0;
+}
+html:root[data-theme="mint"] {
+  --bg: #c5e3df; --surface: #d8eeeb; --surface2: #b6d8d3; --panel: rgba(216, 238, 235, .96); --panel-border: #9ccbc5; --line: #acd3ce;
+  --text: #123a3a; --muted: #55797a; --accent: #0f9d8f; --accent-hover: #0b8277; --accent-soft: #b5e0da; --accent-edge: #72c2b8;
+  --shadow: 0 1px 2px rgba(18, 58, 58, .07), 0 6px 18px rgba(18, 58, 58, .10); --strip-bg: #aed2cd;
+}
+
+html:root[data-theme="peach"] {
+  --bg: #f0d3c4; --surface: #f8e5da; --surface2: #e6c3b1; --panel: rgba(248, 229, 218, .96); --panel-border: #d9b09b; --line: #e2bba8;
+  --text: #3d2a24; --muted: #7d5f55; --accent: #1f6f78; --accent-hover: #175a62; --accent-soft: #f1d4c4; --accent-edge: #a9d3d6;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .07), 0 6px 18px rgba(0, 0, 0, .10); --strip-bg: #e0bda9;
+}
+html:root[data-theme="olive"] {
+  --bg: #d6d9b8; --surface: #e7e9d0; --surface2: #c8cca4; --panel: rgba(231, 233, 208, .96); --panel-border: #b4ba8d; --line: #c3c89f;
+  --text: #2f3320; --muted: #6b7050; --accent: #7a4e2d; --accent-hover: #613c21; --accent-soft: #e4d6bf; --accent-edge: #c9a888;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .07), 0 6px 18px rgba(0, 0, 0, .10); --strip-bg: #c5c9a3;
+}
+html:root[data-theme="rose"] {
+  --bg: #ecd0d8; --surface: #f6e3e8; --surface2: #e1bcc8; --panel: rgba(246, 227, 232, .96); --panel-border: #d3a6b5; --line: #dcb4c1;
+  --text: #40202c; --muted: #85606d; --accent: #a8325e; --accent-hover: #8a2649; --accent-soft: #f1c9d6; --accent-edge: #d78fa9;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .07), 0 6px 18px rgba(0, 0, 0, .10); --strip-bg: #dbbac5;
+}
+html:root, html:root[data-theme="slate"] {
+  --bg: #c3cbd6; --surface: #d8dee7; --surface2: #b3bdcb; --panel: rgba(216, 222, 231, .96); --panel-border: #9aa7b9; --line: #aab5c5;
+  --text: #1f2a3a; --muted: #556377; --accent: #d9621d; --accent-hover: #b95016; --accent-soft: #f3d3bd; --accent-edge: #eba578;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .07), 0 6px 18px rgba(0, 0, 0, .10); --strip-bg: #8f9bad;
+}
+html:root[data-theme="butter"] {
+  --bg: #efe3a6; --surface: #f7efc6; --surface2: #e3d68f; --panel: rgba(247, 239, 198, .96); --panel-border: #d2c379; --line: #dccd83;
+  --text: #33300f; --muted: #7a7440; --accent: #2a5db0; --accent-hover: #204a8f; --accent-soft: #cbd9f1; --accent-edge: #8fb0e3;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .07), 0 6px 18px rgba(0, 0, 0, .10); --strip-bg: #d9cc86;
+}
+
+html:root, html:root body { background: var(--bg); color: var(--text); }
+html:root #dash-header, html:root #demo #dash-header { background: var(--surface); border-color: var(--panel-border); }
+html:root #demo, html:root .section, html:root .section.alt { background: var(--bg); border-color: var(--line); }
+html:root .kpi, html:root .tablewrap, html:root .stats div, html:root .cards article, html:root .steps li { background: var(--surface); }
+html:root .rt th { background: var(--surface2); }
+html:root .note, html:root .steps span, html:root .cards p { color: var(--muted); }
+html:root .section code { background: var(--accent-soft); color: var(--text); }
+html:root #site-foot { background: var(--text); color: var(--surface2); }
+html:root .kpi .l { color: var(--text); }
+html:root .badge.idle, html:root .kpi .ic.idle { background: var(--surface2); }
+html:root .kpi .ic.info { border-color: var(--accent-edge); }
+
+html:root .dbtn, html:root .seg { background: var(--surface); border-color: var(--panel-border); color: var(--text); }
+html:root .dbtn:hover { background: var(--accent-soft); border-color: var(--accent-edge); }
+html:root .dbtn.primary, html:root .seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+html:root .dbtn.primary:hover { background: var(--accent-hover); }
+
+html:root body .callout, html:root body .dyn-label { background: var(--surface); color: var(--text); border-color: var(--accent-edge); }
+html:root body .dyn-label.threat { background: var(--fail-soft); color: var(--fail); }
+html:root body .inset h3 { background: var(--surface); color: var(--text); }
+html:root body #controls-toggle, html:root body #algo-btn, html:root body #cave-controls-toggle, html:root body #tour-btn,
+html:root body #controls button, html:root body #cave-controls button, html:root body .tbtn button, html:root body #kpi-panel button,
+html:root body #controls select, html:root body #cave-controls select, html:root body #env-switch select { background: var(--surface); color: var(--text); border-color: var(--panel-border); }
+html:root body #controls-toggle:hover, html:root body #algo-btn:hover, html:root body #cave-controls-toggle:hover, html:root body #tour-btn:hover,
+html:root body #controls button:hover, html:root body #cave-controls button:hover, html:root body .tbtn button:hover, html:root body #kpi-panel button:hover { background: var(--accent-soft); border-color: var(--accent-edge); }
+html:root body .tbtn button:first-child { background: var(--accent); border-color: var(--accent); color: #fff; }
+html:root body #kpi-panel .kgrid div, html:root body .sbig div, html:root body .guide-text .live div { background: var(--surface2); }
+html:root body #kpi-panel .kbar, html:root body .tbar { background: var(--line); }
+html:root body #kpi-panel .kbar b, html:root body .tbar i { background: var(--accent); }
+html:root body #env-switch { background: var(--surface); }
+html:root body #tour-card p { color: var(--text); }
+
+html:root body .guide-card { background: var(--surface); }
+html:root body .guide-body nav button { background: var(--surface2); color: var(--text); }
+html:root body .guide-body nav button.on, html:root body .guide-body nav button:hover { background: var(--accent-soft); border-color: var(--accent-edge); color: var(--text); }
+html:root body .guide-text h3 { color: var(--accent); }
+html:root body .guide-text pre, html:root body .guide-text table.map th { background: var(--surface2); color: var(--text); }
+html:root body .guide-text code { background: var(--accent-soft); color: var(--text); }
+html:root body #cave-loading { background: var(--bg); }
+html:root body input[type=range], html:root body input[type=text], html:root body input[type=number] { background-color: var(--surface2); }
+
+/* Simulation fit: frame the dark 3D stage like equipment (steel border + safety-orange top edge) and make its labels read as HMI tags. */
+html:root #stage-card { border-color: var(--panel-border); }
+html:root #stage { border-top: 3px solid var(--accent); }
+html:root #stage-hint { background: rgba(20, 26, 36, .78); border-left: 3px solid var(--accent); }

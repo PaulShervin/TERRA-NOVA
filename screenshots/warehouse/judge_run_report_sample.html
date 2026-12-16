@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Warehouse run report</title>
+<style>body{font:15px/1.5 system-ui,Segoe UI,sans-serif;background:#0b0e12;color:#e8eef6;max-width:980px;margin:24px auto;padding:0 18px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;color:#9ec4ff;border-bottom:1px solid #2a4570;padding-bottom:4px;margin-top:26px}
+.muted{color:#9fb0c4;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.card{background:#0c1830;border:1px solid #24406f;border-radius:8px;padding:10px 12px}.card span{display:block;font-size:26px;font-weight:700;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border:1px solid #24406f;padding:4px 8px;text-align:left}th{background:#12223f}</style></head><body>
+<h1>Robotic warehouse - run report</h1>
+<div class="muted">Generated 2026-12-08T04:05:10.952Z &middot; simulated session time 55.9 s</div>
+<div class="grid">
+<div class="card"><span>28.5 %</span>map coverage</div>
+<div class="card"><span>52.7 m</span>robot distance</div>
+<div class="card"><span>91.9 %</span>fleet utilisation</div>
+<div class="card"><span>2 / 0</span>slow / stop events</div>
+</div>
+<h2>Throughput</h2><table>
+<tr><td>Pallets moved by forklifts</td><td><b>8</b></td></tr><tr><td>AMR totes delivered</td><td><b>5</b></td></tr>
+<tr><td>Parcels through sort gate</td><td><b>24</b></td></tr><tr><td>Cartons palletized</td><td><b>20</b></td></tr><tr><td>Pallets completed (12 cartons)</td><td><b>0</b></td></tr>
+<tr><td>Trucks at dock now</td><td><b>5 of 6</b></td></tr><tr><td>Truck dock arrivals</td><td><b>2</b></td></tr></table>
+<h2>Fleet</h2><table>
+<tr><td>Vehicles tracked (AMR + forklift)</td><td><b>8</b></td></tr><tr><td>Utilisation (driving + handling)</td><td><b>91.9 %</b></td></tr>
+<tr><td>Driving / handling / waiting</td><td><b>72.2 % / 19.7 % / 8.1 %</b></td></tr></table>
+<h2>Mapping robot</h2><table>
+<tr><td>State</td><td><b>exploring</b></td></tr><tr><td>Coverage</td><td><b>28.5 %</b></td></tr><tr><td>Distance travelled</td><td><b>52.7 m</b></td></tr><tr><td>LiDAR scans</td><td><b>118</b></td></tr><tr><td>Map points</td><td><b>88713</b></td></tr><tr><td>Frontiers</td><td><b>38</b></td></tr></table>
+<h2>Safety layer</h2><table>
+<tr><td>Safety episodes (debounced)</td><td><b>2</b></td></tr><tr><td>Slow events</td><td><b>2</b></td></tr><tr><td>Stop events</td><td><b>0</b></td></tr>
+<tr><td>Time clear / slow / stop</td><td><b>53.2 s / 2.4 s / 0 s (95.7 % / 4.3 % / 0 %)</b></td></tr></table>
+<h2>Safety events (sim time)</h2>
+<table><tr><th>start (sim s)</th><th>duration (s)</th><th>peak</th><th>object</th><th>reason</th><th>TTC (s)</th></tr><tr><td>9</td><td>1.6</td><td><b>slow</b></td><td>amr_aisle_a</td><td>collision predicted &lt; 3 s</td><td>3</td></tr><tr><td>53.8</td><td>ongoing</td><td><b>slow</b></td><td>amr_aisle_a</td><td>collision predicted &lt; 3 s</td><td>n/a</td></tr></table>
+<h2>Notes</h2><ul class="muted"><li>Counts are derived by observing public simulator state; the fleet and safety source are unmodified.</li><li>Parcels = crossings of a sort gate on the sorter loop; cartons = carton meshes placed by the palletizing arms.</li><li>Safety state is sampled on every 5 Hz LiDAR scan, in simulation time. An event (episode) ends after 1.5 s of continuous clear; slow = episode peaked at slow, stop = peaked at stop. Raw level changes are in safetyTransitions.</li></ul>
+</body></html>

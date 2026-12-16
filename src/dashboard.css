@@ -126,7 +126,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px; }
 .cards h3 { margin: 0 0 6px; font-size: 17px; color: var(--text); }
 .cards p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #4a5a82; }
 
-#demo { padding-bottom: 48px; }
+#demo { padding-top: 16px; padding-bottom: 48px; }
 #demo .wrap { margin-bottom: 14px; }
 #demo #dash-header { position: static; max-width: 1716px; margin: 0 22px 14px; border: 1px solid var(--panel-border); border-radius: 12px; box-shadow: var(--shadow); background: #fff; backdrop-filter: none; }
 #demo #dash-header .brand { display: none; }
