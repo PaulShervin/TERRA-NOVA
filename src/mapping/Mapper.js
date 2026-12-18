@@ -10,12 +10,14 @@ import { ROBOT_SCALE } from '../Robot.js';
 
 const SENSOR_HEIGHT = 0.72 * ROBOT_SCALE; // LiDAR height above the floor (world metres)
 const SCAN_PERIOD = 0.2; // s of sim time (5 Hz sweeps)
+const WALL_CATS = new Set(['wall', 'fence', 'office']);
+const catCode = (cat, id) => (cat === 'floor' ? 0 : id === 'ceiling' ? 1 : WALL_CATS.has(cat) ? 2 : 3);
 
 export function createMapper({ layout, controller, robot, onScan }) {
   const world = buildColliders(layout);
   const cloud = createMapCloud(layout.meta.mapClipY);
   const safety = createSafety();
-  let grid, truth, explorer;
+  let grid, truth, explorer, hitStore, trajectory;
   let mode = 'explore';
   let lastScan = null;
   let simSpeed = 1, sinceScan = SCAN_PERIOD, scans = 0, simTime = 0;
@@ -26,6 +28,8 @@ export function createMapper({ layout, controller, robot, onScan }) {
     truth = buildTruthFree(grid, world);
     explorer = createExplorer({ grid, controller, truth, home, inflations: layout.meta.inflations });
     cloud.clear();
+    hitStore = { x: [], y: [], z: [], cat: [], seen: new Set() };
+    trajectory = [];
     sinceScan = SCAN_PERIOD; scans = 0;
   }
   build();
@@ -42,6 +46,13 @@ export function createMapper({ layout, controller, robot, onScan }) {
       const { hits, rays } = safety.filterScan(raw.rays, raw.hits); // movers stay out of the static map
       grid.integrate({ x: p.x, y: p.y, z: SENSOR_HEIGHT }, rays);
       cloud.add(hits);
+      for (const h of hits) {
+        const key = ((Math.round(h[0] * 4) + 1024) * 4096 + (Math.round(h[1] * 4) + 1024)) * 1024 + Math.round(h[2] * 4) + 64;
+        if (hitStore.seen.has(key)) continue;
+        hitStore.seen.add(key);
+        hitStore.x.push(h[0]); hitStore.y.push(h[1]); hitStore.z.push(h[2]); hitStore.cat.push(catCode(h[3], h[4]));
+      }
+      trajectory.push({ x: p.x, y: p.y, z: SENSOR_HEIGHT });
       lastScan = { rays, pose: { x: p.x, y: p.y, z: SENSOR_HEIGHT, yaw: p.yaw }, time: simTime, hits: hits.length };
       onScan?.({ rays, pose: { x: p.x, y: p.y, z: SENSOR_HEIGHT, yaw: p.yaw }, time: simTime });
       sinceScan = 0; scans++;
@@ -57,6 +68,8 @@ export function createMapper({ layout, controller, robot, onScan }) {
     get lastScan() { return lastScan; },
     get grid() { return grid; },
     get explorer() { return explorer; },
+    get hitStore() { return hitStore; },
+    get trajectory() { return trajectory; },
     stats: () => ({ points: cloud.count(), scans, coverage: explorer.status.coverage, state: mode === 'explore' ? explorer.status.state : mode, travelled: explorer.status.travelled, frontiers: explorer.status.frontiers }),
     setSimSpeed: (v) => { simSpeed = v; },
     setMode(m) {

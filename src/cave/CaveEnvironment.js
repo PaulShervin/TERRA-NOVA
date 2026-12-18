@@ -17,7 +17,7 @@ import { createCaveMapper } from './CaveMapper.js';
 import { createCaveSlamLayer } from './CaveSlamLayer.js';
 import { createCaveHud } from './CaveHud.js';
 import { createCaveSlamTraj } from './CaveSlamTraj.js';
-import { segmentPoints, evaluateSegmentation } from '../slam/Segmenter.js';
+import { runLiveSegmentation } from '../slam/segUi.js';
 import { createLidarViz } from '../LidarViz.js';
 import { createMiniMap } from '../MiniMap.js';
 import { createRobotController } from '../RobotController.js';
@@ -147,22 +147,12 @@ export async function createCaveEnvironment(container) {
   for (const [k, on] of hud.debugDefaults) slam.setPart(k, on);
   for (const k of ['est', 'odom', 'loops']) slamTraj.setPart(k, true);
   hud.slamCard.hidden = false;
-  const CLASS_NAMES = ['floor', 'ceiling', 'wall', 'object'];
-  function runSegmentation() {
-    const hs = mapper.hitStore, n = hs.x.length;
-    if (n < 500) { hud.segResult.textContent = 'Not enough map yet - let the robot explore first.'; return; }
-    const pts = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { pts[3 * i] = hs.x[i]; pts[3 * i + 1] = hs.y[i]; pts[3 * i + 2] = hs.z[i]; }
-    const vps = new Float32Array(mapper.trajectory.length * 3);
-    mapper.trajectory.forEach((q, i) => { vps[3 * i] = q.x; vps[3 * i + 1] = q.y; vps[3 * i + 2] = (world.floor.floorAt(q.x, q.y) ?? 0) + 1; });
-    const t0 = performance.now();
-    const { labels } = segmentPoints(pts, { viewpoints: vps });
-    const ev = evaluateSegmentation(labels, Uint8Array.from(hs.cat));
-    slamTraj.showSegmentation(pts, labels);
+  function runSegmentation(method = 'ml') {
+    const res = runLiveSegmentation(mapper, { method, floorAt: world.floor.floorAt });
+    if (!res.ok) { hud.segResult.textContent = res.text; return; }
+    slamTraj.showSegmentation(res.pts, res.labels);
     mapper.cloud.mainPoints.visible = false;
-    const lines = ev.perClass.map((c) => `${c.name.padEnd(8)} IoU ${((c.iou ?? 0) * 100).toFixed(0)}%`);
-    hud.segResult.textContent = [`${n} points, ${(performance.now() - t0).toFixed(0)} ms (geometry only)`, `accuracy ${(ev.accuracy * 100).toFixed(0)}%  mean IoU ${(ev.meanIoU * 100).toFixed(0)}%`, ...lines,
-      'tan floor, violet ceiling, blue wall, orange object', 'scored vs simulator labels (not used to segment)'].join('\n');
+    hud.segResult.textContent = `${res.text}\ntan floor, violet ceiling, blue wall, orange object`;
   }
   const miniMap = createMiniMap(hud.minimap, hud.mapStatus);
   roofMesh.visible = false; // start as a cut-away so the whole network is inspectable; the HUD checkbox shows the roof

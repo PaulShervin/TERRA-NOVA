@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { wrap, compose, between, createRng } from '../src/slam/se2.js';
 import { optimizePoseGraph, graphError } from '../src/slam/PoseGraph.js';
+import { segmentPointsML, MODEL_INFO } from '../src/slam/MlSegmenter.js';
+import { evaluateSegmentation } from '../src/slam/Segmenter.js';
 
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps, `${a} != ${b}`);
 
@@ -62,4 +64,26 @@ test('a consistent graph is a fixed point', () => {
   assert.ok(graphError(poses, edges) < 1e-18);
   const out = optimizePoseGraph(poses, edges);
   out.forEach((p, i) => p.forEach((v, c) => near(v, poses[i][c], 1e-6)));
+});
+
+test('segmentPointsML classifies synthetic floor + wall points and reports hardware metrics', () => {
+  const pts = [];
+  const truth = [];
+  for (let x = -3; x <= 3; x += 0.25) for (let y = -3; y <= 3; y += 0.25) {
+    pts.push(x, y, 0);
+    truth.push(0);
+  }
+  for (let y = -3; y <= 3; y += 0.25) for (let z = 0.3; z <= 2.4; z += 0.25) {
+    pts.push(3.2, y, z);
+    truth.push(2);
+  }
+  const vps = Float32Array.from([0, 0, 1]);
+  const res = segmentPointsML(Float32Array.from(pts), { viewpoints: vps, minNeighbours: 4 });
+  assert.equal(res.labels.length, truth.length);
+  assert.ok(res.validVoxels > 0);
+  assert.equal(res.metrics.params, MODEL_INFO.params);
+  assert.ok(Number.isFinite(res.metrics.inferMs) && res.metrics.inferMs >= 0);
+  assert.ok(Number.isFinite(res.metrics.throughputHz) && res.metrics.throughputHz > 0);
+  const ev = evaluateSegmentation(res.labels, Uint8Array.from(truth));
+  assert.ok(ev.accuracy >= 0.70, `expected >=70% accuracy on synthetic floor+wall, got ${(ev.accuracy * 100).toFixed(1)}%`);
 });
