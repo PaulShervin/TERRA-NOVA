@@ -28,7 +28,7 @@ export function createMapper({ layout, controller, robot, onScan }) {
     truth = buildTruthFree(grid, world);
     explorer = createExplorer({ grid, controller, truth, home, inflations: layout.meta.inflations });
     cloud.clear();
-    hitStore = { x: [], y: [], z: [], cat: [], seen: new Set() };
+    hitStore = { x: [], y: [], z: [], cat: [], rawCat: [], seen: new Set() };
     trajectory = [];
     sinceScan = SCAN_PERIOD; scans = 0;
   }
@@ -50,7 +50,7 @@ export function createMapper({ layout, controller, robot, onScan }) {
         const key = ((Math.round(h[0] * 4) + 1024) * 4096 + (Math.round(h[1] * 4) + 1024)) * 1024 + Math.round(h[2] * 4) + 64;
         if (hitStore.seen.has(key)) continue;
         hitStore.seen.add(key);
-        hitStore.x.push(h[0]); hitStore.y.push(h[1]); hitStore.z.push(h[2]); hitStore.cat.push(catCode(h[3], h[4]));
+        hitStore.x.push(h[0]); hitStore.y.push(h[1]); hitStore.z.push(h[2]); hitStore.cat.push(catCode(h[3], h[4])); hitStore.rawCat.push(h[3]);
       }
       trajectory.push({ x: p.x, y: p.y, z: SENSOR_HEIGHT });
       lastScan = { rays, pose: { x: p.x, y: p.y, z: SENSOR_HEIGHT, yaw: p.yaw }, time: simTime, hits: hits.length };

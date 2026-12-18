@@ -3,6 +3,7 @@ import { segmentPoints, evaluateSegmentation } from './Segmenter.js';
 import { segmentPointsML, MODEL_INFO } from './MlSegmenter.js';
 import { captureBaseline, detectChanges } from './ChangeDetector.js';
 import { querySpatialRegion } from './SpatialQuery.js';
+import { fuseLidarAndCamera } from './SensorFusion.js';
 
 export function runLiveSegmentation(mapper, { method = 'ml', floorAt = null } = {}) {
   const hs = mapper.hitStore;
@@ -79,6 +80,10 @@ export function createDigitalTwinTools(mapper, getPose, opts = {}) {
     queryNearRobot(radius = 6) {
       const p = getPose?.() ?? { x: 0, y: 0 };
       return querySpatialRegion(mapper, { x: p.x, y: p.y, radius, labels: lastLabels });
+    },
+    fuseCamera() {
+      const p = getPose?.() ?? { x: 0, y: 0, yaw: 0 };
+      return fuseLidarAndCamera(mapper.hitStore, p, { labels: lastLabels });
     },
   };
 }

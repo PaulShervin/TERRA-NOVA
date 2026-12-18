@@ -88,7 +88,7 @@ controls.innerHTML = `
   <label>Method <select id="segmethod"><option value="ml">ML Neural Net (VoxelSegNet)</option><option value="geo">Geometric PCA (Baseline)</option></select></label>
   <div style="margin-top:4px"><button id="run-seg">Segment current map</button></div>
   <div style="margin-top:4px"><button id="save-base">Save baseline</button> <button id="diff-base">Detect changes</button></div>
-  <div style="margin-top:4px"><button id="spatial-q">Spatial query (6 m)</button></div>
+  <div style="margin-top:4px"><button id="spatial-q">Spatial query (6 m)</button> <button id="fuse-rgb">LiDAR+RGB fusion</button></div>
   <pre id="seg-result" style="margin:4px 0 0;font-size:11px;line-height:1.35;white-space:pre-wrap;color:#93c5fd"></pre>
   <div style="margin-top:6px"><button id="export">Export layout JSON</button></div>
   <div id="readout"></div>`;
@@ -127,6 +127,7 @@ document.getElementById('run-seg').addEventListener('click', () => segOut(twin.s
 document.getElementById('save-base').addEventListener('click', () => segOut(twin.saveBaseline()));
 document.getElementById('diff-base').addEventListener('click', () => segOut(twin.detectChanges()));
 document.getElementById('spatial-q').addEventListener('click', () => segOut(twin.queryNearRobot(6)));
+document.getElementById('fuse-rgb').addEventListener('click', () => segOut(twin.fuseCamera()));
 document.getElementById('export').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(env.layout, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');

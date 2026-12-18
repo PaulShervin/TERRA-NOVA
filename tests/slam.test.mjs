@@ -6,6 +6,7 @@ import { segmentPointsML, MODEL_INFO } from '../src/slam/MlSegmenter.js';
 import { evaluateSegmentation } from '../src/slam/Segmenter.js';
 import { captureBaseline, detectChanges } from '../src/slam/ChangeDetector.js';
 import { querySpatialRegion } from '../src/slam/SpatialQuery.js';
+import { fuseLidarAndCamera } from '../src/slam/SensorFusion.js';
 
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps, `${a} != ${b}`);
 
@@ -108,4 +109,10 @@ test('ChangeDetector detects added obstacle cluster and SpatialQuery counts poin
   assert.equal(q.totalPts, curStore.x.length);
   assert.equal(q.byClass.floor, 5);
   assert.equal(q.byClass.object, 5);
+
+  const f = fuseLidarAndCamera({ x: [4, -4], y: [0, 0], z: [0.5, 0.5], cat: [3, 3], rawCat: ['rack', 'pillar'] }, { x: 0, y: 0, yaw: 0 });
+  assert.equal(f.ok, true);
+  assert.equal(f.inCam, 1);
+  assert.equal(f.lidarOnly, 1);
+  assert.equal(f.assets.rack, 1);
 });

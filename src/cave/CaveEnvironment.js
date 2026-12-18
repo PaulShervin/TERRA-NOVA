@@ -134,6 +134,7 @@ export async function createCaveEnvironment(container) {
     saveBase: () => { hud.segResult.textContent = twin.saveBaseline().text; },
     diffBase: () => { hud.segResult.textContent = twin.detectChanges().text; },
     spatialQ: () => { hud.segResult.textContent = twin.queryNearRobot(6).text; },
+    fuseRgb: () => { hud.segResult.textContent = twin.fuseCamera().text; },
     export: () => {
       const blob = new Blob([JSON.stringify(exportCaveJSON(world), null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cave.json'; a.click(); URL.revokeObjectURL(a.href);

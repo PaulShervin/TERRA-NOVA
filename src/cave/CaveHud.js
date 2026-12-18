@@ -60,7 +60,7 @@ export function createCaveHud(handlers) {
     <label>Method <select id="cave-segmethod"><option value="ml">ML Neural Net (VoxelSegNet)</option><option value="geo">Geometric PCA (Baseline)</option></select></label>
     <div><button id="cave-segment">Segment current map</button> <label><input type="checkbox" id="cave-segview" checked> show</label></div>
     <div style="margin-top:4px"><button id="cave-save-base">Save baseline</button> <button id="cave-diff-base">Detect changes</button></div>
-    <div style="margin-top:4px"><button id="cave-spatial-q">Spatial query (6 m)</button></div>
+    <div style="margin-top:4px"><button id="cave-spatial-q">Spatial query (6 m)</button> <button id="cave-fuse-rgb">LiDAR+RGB fusion</button></div>
     <div id="cave-seg-result"></div>
     <div style="margin-top:6px"><button id="cave-export">Export cave JSON</button></div>
     <div id="cave-readout"></div>`;
@@ -75,6 +75,7 @@ export function createCaveHud(handlers) {
     if (e.target.id === 'cave-save-base') handlers.saveBase?.();
     if (e.target.id === 'cave-diff-base') handlers.diffBase?.();
     if (e.target.id === 'cave-spatial-q') handlers.spatialQ?.();
+    if (e.target.id === 'cave-fuse-rgb') handlers.fuseRgb?.();
   });
   controls.addEventListener('change', (e) => {
     const t = e.target;
