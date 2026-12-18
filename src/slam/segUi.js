@@ -1,6 +1,8 @@
 // Shared helper for running ML vs Geometric segmentation and formatting hardware + quality metrics across all 3 environments.
 import { segmentPoints, evaluateSegmentation } from './Segmenter.js';
 import { segmentPointsML, MODEL_INFO } from './MlSegmenter.js';
+import { captureBaseline, detectChanges } from './ChangeDetector.js';
+import { querySpatialRegion } from './SpatialQuery.js';
 
 export function runLiveSegmentation(mapper, { method = 'ml', floorAt = null } = {}) {
   const hs = mapper.hitStore;
@@ -54,5 +56,29 @@ export function runLiveSegmentation(mapper, { method = 'ml', floorAt = null } = 
       `${n} pts · ${ml.voxels} vox · ${(ml.metrics.pointsPerSec / 1000).toFixed(0)}k pts/s`,
       ...lines,
     ].join('\n'),
+  };
+}
+
+export function createDigitalTwinTools(mapper, getPose, opts = {}) {
+  let baseline = null;
+  let lastLabels = null;
+  return {
+    segment(method = 'ml') {
+      const res = runLiveSegmentation(mapper, { method, floorAt: opts.floorAt });
+      if (res.ok) lastLabels = res.labels;
+      return res;
+    },
+    saveBaseline() {
+      if ((mapper.hitStore?.x?.length ?? 0) < 200) return { ok: false, text: 'Not enough map points yet.' };
+      baseline = captureBaseline(mapper.hitStore, mapper.simTime);
+      return { ok: true, text: `Baseline saved: ${baseline.map.size} voxels (${baseline.points} pts at ${mapper.simTime.toFixed(0)}s)` };
+    },
+    detectChanges() {
+      return detectChanges(mapper.hitStore, baseline);
+    },
+    queryNearRobot(radius = 6) {
+      const p = getPose?.() ?? { x: 0, y: 0 };
+      return querySpatialRegion(mapper, { x: p.x, y: p.y, radius, labels: lastLabels });
+    },
   };
 }

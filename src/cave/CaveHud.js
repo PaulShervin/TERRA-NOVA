@@ -56,9 +56,11 @@ export function createCaveHud(handlers) {
     <label><input type="checkbox" data-slam="est" checked> <span style="color:#35ff8c">&#9632;</span> LiDAR odometry + pose graph</label>
     <label><input type="checkbox" data-slam="odom" checked> <span style="color:#ff4d4d">&#9632;</span> Odometry only (drifts)</label>
     <label><input type="checkbox" data-slam="loops" checked> <span style="color:#ffd23a">&#9632;</span> Accepted loop closures</label>
-    <div><b>Semantic segmentation</b></div>
+    <div><b>Semantic segmentation &amp; Twin tools</b></div>
     <label>Method <select id="cave-segmethod"><option value="ml">ML Neural Net (VoxelSegNet)</option><option value="geo">Geometric PCA (Baseline)</option></select></label>
     <div><button id="cave-segment">Segment current map</button> <label><input type="checkbox" id="cave-segview" checked> show</label></div>
+    <div style="margin-top:4px"><button id="cave-save-base">Save baseline</button> <button id="cave-diff-base">Detect changes</button></div>
+    <div style="margin-top:4px"><button id="cave-spatial-q">Spatial query (6 m)</button></div>
     <div id="cave-seg-result"></div>
     <div style="margin-top:6px"><button id="cave-export">Export cave JSON</button></div>
     <div id="cave-readout"></div>`;
@@ -70,6 +72,9 @@ export function createCaveHud(handlers) {
     if (e.target.id === 'cave-reset') handlers.reset();
     if (e.target.id === 'cave-export') handlers.export();
     if (e.target.id === 'cave-segment') handlers.segment?.($('#cave-segmethod')?.value ?? 'ml');
+    if (e.target.id === 'cave-save-base') handlers.saveBase?.();
+    if (e.target.id === 'cave-diff-base') handlers.diffBase?.();
+    if (e.target.id === 'cave-spatial-q') handlers.spatialQ?.();
   });
   controls.addEventListener('change', (e) => {
     const t = e.target;

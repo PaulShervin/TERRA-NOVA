@@ -4,6 +4,8 @@ import { wrap, compose, between, createRng } from '../src/slam/se2.js';
 import { optimizePoseGraph, graphError } from '../src/slam/PoseGraph.js';
 import { segmentPointsML, MODEL_INFO } from '../src/slam/MlSegmenter.js';
 import { evaluateSegmentation } from '../src/slam/Segmenter.js';
+import { captureBaseline, detectChanges } from '../src/slam/ChangeDetector.js';
+import { querySpatialRegion } from '../src/slam/SpatialQuery.js';
 
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps, `${a} != ${b}`);
 
@@ -86,4 +88,24 @@ test('segmentPointsML classifies synthetic floor + wall points and reports hardw
   assert.ok(Number.isFinite(res.metrics.throughputHz) && res.metrics.throughputHz > 0);
   const ev = evaluateSegmentation(res.labels, Uint8Array.from(truth));
   assert.ok(ev.accuracy >= 0.70, `expected >=70% accuracy on synthetic floor+wall, got ${(ev.accuracy * 100).toFixed(1)}%`);
+});
+
+test('ChangeDetector detects added obstacle cluster and SpatialQuery counts points by class', () => {
+  const baseStore = { x: [0, 1, 2, 0, 1], y: [0, 0, 0, 1, 1], z: [0, 0, 0, 0, 0], cat: [0, 0, 0, 0, 0] };
+  const base = captureBaseline(baseStore, 10);
+  const curStore = {
+    x: [...baseStore.x, 3.0, 3.1, 3.2, 3.0, 3.1],
+    y: [...baseStore.y, 0.0, 0.0, 0.0, 0.4, 0.4],
+    z: [...baseStore.z, 0.5, 0.5, 0.5, 0.9, 0.9],
+    cat: [...baseStore.cat, 3, 3, 3, 3, 3],
+  };
+  const diff = detectChanges(curStore, base, { minClusterVoxels: 2 });
+  assert.equal(diff.ok, true);
+  assert.ok(diff.addedVoxels >= 2 && diff.addedClusters >= 1);
+
+  const q = querySpatialRegion({ hitStore: curStore, grid: null }, { x: 1.5, y: 0.2, radius: 3 });
+  assert.equal(q.ok, true);
+  assert.equal(q.totalPts, curStore.x.length);
+  assert.equal(q.byClass.floor, 5);
+  assert.equal(q.byClass.object, 5);
 });

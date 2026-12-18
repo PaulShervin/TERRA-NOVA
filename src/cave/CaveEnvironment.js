@@ -17,7 +17,7 @@ import { createCaveMapper } from './CaveMapper.js';
 import { createCaveSlamLayer } from './CaveSlamLayer.js';
 import { createCaveHud } from './CaveHud.js';
 import { createCaveSlamTraj } from './CaveSlamTraj.js';
-import { runLiveSegmentation } from '../slam/segUi.js';
+import { createDigitalTwinTools } from '../slam/segUi.js';
 import { createLidarViz } from '../LidarViz.js';
 import { createMiniMap } from '../MiniMap.js';
 import { createRobotController } from '../RobotController.js';
@@ -130,7 +130,10 @@ export async function createCaveEnvironment(container) {
     reset: () => { mapper.reset(); lidarViz.clear(); slam.clearTrail(); slamTraj.reset(); hud.segResult.textContent = ''; mapper.cloud.mainPoints.visible = true; },
     slamTraj: (k, on) => slamTraj.setPart(k, on),
     segView: (on) => { slamTraj.setSegmentationVisible(on); mapper.cloud.mainPoints.visible = !(on && slamTraj.hasSegmentation); },
-    segment: () => runSegmentation(),
+    segment: (method) => runSegmentation(method),
+    saveBase: () => { hud.segResult.textContent = twin.saveBaseline().text; },
+    diffBase: () => { hud.segResult.textContent = twin.detectChanges().text; },
+    spatialQ: () => { hud.segResult.textContent = twin.queryNearRobot(6).text; },
     export: () => {
       const blob = new Blob([JSON.stringify(exportCaveJSON(world), null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cave.json'; a.click(); URL.revokeObjectURL(a.href);
@@ -147,8 +150,9 @@ export async function createCaveEnvironment(container) {
   for (const [k, on] of hud.debugDefaults) slam.setPart(k, on);
   for (const k of ['est', 'odom', 'loops']) slamTraj.setPart(k, true);
   hud.slamCard.hidden = false;
+  const twin = createDigitalTwinTools(mapper, () => driver.pose, { floorAt: world.floor.floorAt });
   function runSegmentation(method = 'ml') {
-    const res = runLiveSegmentation(mapper, { method, floorAt: world.floor.floorAt });
+    const res = twin.segment(method);
     if (!res.ok) { hud.segResult.textContent = res.text; return; }
     slamTraj.showSegmentation(res.pts, res.labels);
     mapper.cloud.mainPoints.visible = false;

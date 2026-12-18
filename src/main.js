@@ -2,7 +2,7 @@ import './ui.css';
 import { createEnvironment } from './Environment.js';
 import { createOverlay } from './Overlay.js';
 import { createAlgorithmGuide } from './guide/AlgorithmGuide.js';
-import { runLiveSegmentation } from './slam/segUi.js';
+import { createDigitalTwinTools } from './slam/segUi.js';
 
 const env = createEnvironment(document.getElementById('app'));
 const overlay = createOverlay(env);
@@ -42,6 +42,8 @@ controls.innerHTML = `
   <div><b>ML Segmentation &amp; Hardware</b></div>
   <label>Method <select id="segmethod"><option value="ml">ML Neural Net (VoxelSegNet)</option><option value="geo">Geometric PCA (Baseline)</option></select></label>
   <div style="margin-top:4px"><button id="run-seg">Segment current map</button></div>
+  <div style="margin-top:4px"><button id="save-base">Save baseline</button> <button id="diff-base">Detect changes</button></div>
+  <div style="margin-top:4px"><button id="spatial-q">Spatial query (6 m)</button></div>
   <pre id="seg-result" style="margin:4px 0 0;font-size:11px;line-height:1.35;white-space:pre-wrap;color:#93c5fd"></pre>
   <div style="margin-top:6px"><button id="export">Export layout JSON</button></div>
   <div id="readout"></div>`;
@@ -67,11 +69,13 @@ controls.addEventListener('change', (ev) => {
   if (t.id === 'callouts') overlay.setVisible(t.checked);
   if (t.id === 'scan') env.setOverlay(t.checked);
 });
+const twin = createDigitalTwinTools(env.mapper, () => env.driver.pose);
+const segOut = (res) => { document.getElementById('seg-result').textContent = res.text; };
 document.getElementById('resetmap').addEventListener('click', () => env.mapper.reset());
-document.getElementById('run-seg').addEventListener('click', () => {
-  const res = runLiveSegmentation(env.mapper, { method: document.getElementById('segmethod').value });
-  document.getElementById('seg-result').textContent = res.text;
-});
+document.getElementById('run-seg').addEventListener('click', () => segOut(twin.segment(document.getElementById('segmethod').value)));
+document.getElementById('save-base').addEventListener('click', () => segOut(twin.saveBaseline()));
+document.getElementById('diff-base').addEventListener('click', () => segOut(twin.detectChanges()));
+document.getElementById('spatial-q').addEventListener('click', () => segOut(twin.queryNearRobot(6)));
 document.getElementById('export').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(env.layout, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
